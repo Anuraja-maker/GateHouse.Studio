@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Fonts (bundled locally, latin subset only) — Roman display + futuristic body/mono */
+@import "@fontsource/cinzel/latin-500.css";
+@import "@fontsource/cinzel/latin-700.css";
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/space-mono/latin-400.css";
+@import "@fontsource/space-mono/latin-700.css";
+
+@theme {
+  /* Strict monochrome: remove every default color, keep only black and white */
+  --color-*: initial;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif; /* Roman inscription capitals */
+  --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; /* futuristic grotesk */
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  --shadow-hard: 4px 4px 0 0 #000;
+  --shadow-hard-lg: 8px 8px 0 0 #000;
+  --shadow-hard-white: 4px 4px 0 0 #fff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white text-black font-sans antialiased;
+  }
+  ::placeholder {
+    color: #000;
+    opacity: 1;
+  }
+  input:focus::placeholder,
+  textarea:focus::placeholder {
+    color: #fff;
+  }
+  ::selection {
+    @apply bg-black text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-black;
+  }
+  .invert-block :focus-visible {
+    @apply outline-white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Futuristic dot grid, black on white only */
+  .dot-grid {
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .dot-grid-white {
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  /* Mobile: swipeable row. Tablet/desktop: normal grid (add sm:grid-cols-* next to it). */
+  .swipe-row {
+    @apply -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:scroll-px-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0;
+  }
+  .swipe-row > * {
+    @apply w-[82%] shrink-0 snap-start sm:w-auto;
+  }
+  .link-invert {
+    @apply underline underline-offset-4 decoration-2 hover:bg-black hover:text-white;
+  }
+}
