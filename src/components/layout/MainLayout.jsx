@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar.jsx";
 import Footer from "./Footer.jsx";
+import Snow from "../common/Snow.jsx";
 import useSeo from "../../hooks/useSeo.js";
 import useReveal from "../../hooks/useReveal.js";
 
@@ -30,6 +31,7 @@ export default function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <Snow />
     </>
   );
 }
