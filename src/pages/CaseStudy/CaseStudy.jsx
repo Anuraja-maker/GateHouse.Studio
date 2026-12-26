@@ -147,12 +147,12 @@ export default function CaseStudy() {
                 <li key={s.title} className="relative pb-10 pl-8 last:pb-0">
                   <span className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-orange" aria-hidden="true" />
                   <h3 className="font-display text-xl font-semibold tracking-tight">
-                    <span className="font-mono text-xs font-normal text-ash">{s.numeral} — </span>{s.title}
+                    <span className="font-mono text-xs font-normal text-ash">{s.numeral} · </span>{s.title}
                   </h3>
                   <p className="mt-2 leading-relaxed text-ash">{s.text}</p>
                   {s.ai && (
                     <p className="mt-3 inline-block border border-line px-3 py-2 text-sm text-bone/85">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-orange">AI — </span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-orange">AI: </span>
                       {s.ai}
                     </p>
                   )}

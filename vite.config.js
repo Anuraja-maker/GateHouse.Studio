@@ -13,7 +13,7 @@ function previewHead() {
     name: "preview-head",
     transformIndexHtml: (html) =>
       html
-        .replace("<!--app-head-->", "<title>Gatehouse Studio — UI/UX, Web & Brand</title>")
+        .replace("<!--app-head-->", "<title>Gatehouse Studio | UI/UX, Web & Brand</title>")
         .replace('href="/favicon.svg"', `href="${MARK}"`)
         .replace(/\s*<link rel="apple-touch-icon"[^>]*>/, "")
         .replace(/\s*<link rel="alternate"[^>]*>/, ""),

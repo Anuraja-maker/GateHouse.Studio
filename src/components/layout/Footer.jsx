@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="md:col-span-6">
           <Logo />
           <p className="mt-6 max-w-sm text-ash">
-            The gate between a hard problem and a clear, on-brand product. Brand, web and UI/UX — designed, built and guarded.
+            The gate between a hard problem and a clear, on-brand product. Brand, web and UI/UX: designed, built and guarded.
           </p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3">

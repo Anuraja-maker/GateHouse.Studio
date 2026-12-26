@@ -14,7 +14,7 @@ export default function Work() {
     <>
       <section className="wrap pb-16 pt-20 md:pb-20 md:pt-28">
         <p className="eyebrow fade-in" style={{ "--delay": "0s" }}>
-          <span className="text-ash">Work — </span>Case studies
+          <span className="text-ash">Work / </span>Case studies
         </p>
         <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.8rem,7vw,6rem)] font-semibold leading-[1] tracking-[-0.04em]">
           <span className="rise" style={{ "--i": 0 }}>
@@ -27,7 +27,7 @@ export default function Work() {
           </span>
         </h1>
         <p className="fade-in mt-7 max-w-2xl text-lg leading-relaxed text-ash" style={{ "--delay": "0.5s" }}>
-          Each project shows the full path — from the first question to the final build — with credit to the company that owns the
+          Each project shows the full path, from the first question to the final build, with credit to the company that owns the
           work.
         </p>
       </section>
@@ -74,7 +74,7 @@ export default function Work() {
                 <p className="font-display text-6xl font-semibold tracking-tight">
                   50<span className="text-orange">+</span>
                 </p>
-                <p className="mt-2 text-sm text-ash">projects delivered for banks, startups and enterprises — most can't be published.</p>
+                <p className="mt-2 text-sm text-ash">projects delivered for banks, startups and enterprises. Most can't be published.</p>
               </div>
             </div>
           </div>

@@ -43,11 +43,11 @@ export default function QuoteForm() {
     return (
       <div className="border border-line bg-coal p-6 md:p-10" aria-live="polite">
         <p className="eyebrow">Step 2 of 2</p>
-        <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">Your request is ready — choose how to send it.</h3>
+        <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">Your request is ready. Choose how to send it.</h3>
         <pre className="mt-6 max-h-56 overflow-auto whitespace-pre-wrap border border-line bg-black p-4 font-mono text-xs text-bone/85">{message}</pre>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Button variant="solid" href={whatsappLink(message)} arrow>Send on WhatsApp</Button>
-          <Button variant="outline" href={emailLink(`Quote request — ${form.service}`, message)}>Send by email</Button>
+          <Button variant="outline" href={emailLink(`Quote request: ${form.service}`, message)}>Send by email</Button>
           <Button variant="outline" type="button" onClick={copy}>{copied ? "Copied ✓" : "Copy message"}</Button>
           <Button variant="outline" type="button" onClick={() => setReady(false)}>← Edit request</Button>
         </div>

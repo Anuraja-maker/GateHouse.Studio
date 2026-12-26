@@ -21,14 +21,14 @@ export default function Talks() {
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="reveal eyebrow mb-5">
-            <span className="text-ash">05 — </span>Beyond the screen
+            <span className="text-ash">05 / </span>Beyond the screen
           </p>
           <h2 id="talks-title" className="reveal h-section" style={{ "--i": 1 }}>
             Teaching & mentoring.
           </h2>
           <p className="reveal mt-6 leading-relaxed text-ash" style={{ "--i": 2 }}>
             Good design grows when it's shared. Alongside client work I lecture UI/UX and lead sessions for students and design
-            teams — from walking through real product work to the soft skills every designer needs.
+            teams, from walking through real product work to the soft skills every designer needs.
           </p>
           <ul className="reveal mt-8 border-t border-line" style={{ "--i": 3 }}>
             {TOPICS.map((t) => (

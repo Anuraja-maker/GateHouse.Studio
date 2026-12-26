@@ -3,7 +3,7 @@
 export const FAQ = [
   {
     q: "What does Gatehouse do?",
-    a: "Gatehouse is an independent UI/UX, web and brand studio founded by Hiran Anuraja. It helps founders and businesses solve product problems, design apps and websites, build custom-coded sites, and keep their brand consistent — including content made with AI tools.",
+    a: "Gatehouse is an independent UI/UX, web and brand studio founded by Hiran Anuraja. It helps founders and businesses solve product problems, design apps and websites, build custom-coded sites, and keep their brand consistent, including content made with AI tools.",
   },
   {
     q: "How much does a website cost?",
@@ -15,7 +15,7 @@ export const FAQ = [
   },
   {
     q: "Why can't I see all your projects?",
-    a: "I've delivered 50+ projects, and most of them — especially banking, fintech and enterprise products — are protected by NDAs. The projects shown here share public-level details with full credit to the companies that own them. I'm happy to walk you through more on a call.",
+    a: "I've delivered 50+ projects, and most of them, especially banking, fintech and enterprise products, are protected by NDAs. The projects shown here share public-level details with full credit to the companies that own them. I'm happy to walk you through more on a call.",
   },
   {
     q: "How do you use AI in your work?",
@@ -23,7 +23,7 @@ export const FAQ = [
   },
   {
     q: "What happens on the free 20-minute call?",
-    a: "You explain your goal or problem, I ask a few focused questions, and you leave with a clear next step — whether or not we work together.",
+    a: "You explain your goal or problem, I ask a few focused questions, and you leave with a clear next step, whether or not we work together.",
   },
   {
     q: "Do you use templates or WordPress?",

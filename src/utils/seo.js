@@ -38,7 +38,7 @@ const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: STUDIO.founder,
-  jobTitle: "Founder, problem solver and system thinker — UI/UX Engineer & Brand Guardian",
+  jobTitle: "Founder, problem solver and system thinker; UI/UX Engineer & Brand Guardian",
   worksFor: { "@id": ORG_ID },
   url: SITE_URL,
   image: `${SITE_URL}${portrait}`,
@@ -70,7 +70,7 @@ export function getSeo(pathname) {
 
   if (path === "/") {
     return {
-      title: "Gatehouse Studio — UI/UX Design, Websites & Brand Consulting",
+      title: "Gatehouse Studio | UI/UX Design, Websites & Brand Consulting",
       description:
         "Gatehouse is an independent UI/UX, web and brand studio by Hiran Anuraja. Product strategy, UX audits, custom websites from $1,000 and brand identity for founders worldwide. Book a free 20-minute call.",
       path: "/",
@@ -91,9 +91,9 @@ export function getSeo(pathname) {
 
   if (path === "/work") {
     return {
-      title: "Work & Case Studies — Gatehouse Studio",
+      title: "Work & Case Studies | Gatehouse Studio",
       description:
-        "Selected UI/UX, web and brand projects by Hiran Anuraja (Gatehouse): digital banking, gaming platforms, fitness, wellbeing and enterprise apps — from first problem to final build. 50+ projects delivered, most under NDA.",
+        "Selected UI/UX, web and brand projects by Hiran Anuraja (Gatehouse): digital banking, gaming platforms, fitness, wellbeing and enterprise apps, from first problem to final build. 50+ projects delivered, most under NDA.",
       path: "/work",
       jsonLd: {
         "@context": "https://schema.org",
@@ -118,7 +118,7 @@ export function getSeo(pathname) {
   const project = match && getProject(match[1]);
   if (project) {
     return {
-      title: `${project.title} — Case Study | Gatehouse Studio`,
+      title: `${project.title} | Case Study | Gatehouse Studio`,
       description: `${project.summary} ${project.industry} project by Hiran Anuraja${project.credit && project.credit !== "Gatehouse" ? `, credited to ${project.credit}` : ""}.`,
       path: `/work/${project.slug}`,
       ogType: "article",
@@ -128,7 +128,7 @@ export function getSeo(pathname) {
           {
             "@type": "CreativeWork",
             name: project.title,
-            headline: `${project.title} — case study`,
+            headline: `${project.title}: case study`,
             abstract: project.summary,
             url: `${SITE_URL}/work/${project.slug}`,
             dateCreated: project.year.slice(0, 4),
@@ -145,7 +145,7 @@ export function getSeo(pathname) {
   }
 
   return {
-    title: "Page not found — Gatehouse Studio",
+    title: "Page not found | Gatehouse Studio",
     description: "This page doesn't exist. Head back to Gatehouse Studio.",
     path,
     noindex: true,

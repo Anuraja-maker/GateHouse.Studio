@@ -47,7 +47,7 @@ export default function Navbar() {
         Skip to content
       </a>
       <nav aria-label="Main" className="wrap flex h-20 items-center justify-between gap-6">
-        <Link to="/" aria-label="Gatehouse — home" className="no-underline">
+        <Link to="/" aria-label="Gatehouse home" className="no-underline">
           <Logo />
         </Link>
 

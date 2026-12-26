@@ -7,7 +7,7 @@ export default function NdaNotice({ compact = false }) {
   if (compact) {
     return (
       <p className="reveal mt-14 border-t border-line pt-6 text-sm text-ash">
-        <span className="text-bone">50+ projects delivered — most can't be shown.</span> Much of my work for banks, fintech and enterprise
+        <span className="text-bone">50+ projects delivered, most can't be shown.</span> Much of my work for banks, fintech and enterprise
         clients is under NDA. Projects here are credited to the companies that own them; ask for a private walkthrough of the rest.
       </p>
     );
@@ -18,7 +18,7 @@ export default function NdaNotice({ compact = false }) {
         <p className="eyebrow">Note · 50+ projects, most under NDA</p>
         <p className="mt-3 text-ash">
           These are selected projects only. Work marked NDA shares public-level details, with full credit to the company that owns
-          it. Most of my 50+ projects — especially banking, fintech and enterprise products — can't be published. I'm happy to walk
+          it. Most of my 50+ projects, especially banking, fintech and enterprise products, can't be published. I'm happy to walk
           you through relevant work on a call.
         </p>
       </div>

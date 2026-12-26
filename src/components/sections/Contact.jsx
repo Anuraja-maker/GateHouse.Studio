@@ -4,7 +4,7 @@ import { emailLink, phoneLink, whatsappLink, FREE_CALL_MESSAGE } from "../../ser
 
 const OPTIONS = [
   { label: "Free 20-min call", value: "Book on WhatsApp", href: () => whatsappLink(FREE_CALL_MESSAGE), external: true },
-  { label: "Email", value: CONTACT.email, href: () => emailLink("Project enquiry — Gatehouse") },
+  { label: "Email", value: CONTACT.email, href: () => emailLink("Project enquiry: Gatehouse") },
   { label: "Call / WhatsApp", value: CONTACT.phoneDisplay, href: phoneLink },
 ];
 
@@ -13,7 +13,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-20 md:py-28">
       <div className="wrap">
         <p className="reveal eyebrow mb-5">
-          <span className="text-ash">07 — </span>Start here
+          <span className="text-ash">07 / </span>Start here
         </p>
         <h2 id="contact-title" className="reveal font-display text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.95] tracking-[-0.045em]" style={{ "--i": 1 }}>
           Let's open

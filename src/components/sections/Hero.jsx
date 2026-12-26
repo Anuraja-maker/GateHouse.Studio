@@ -63,7 +63,7 @@ export default function Hero() {
     <section aria-labelledby="hero-title">
       <div className="wrap pb-20 pt-16 text-center md:pb-24 md:pt-24">
         <p className="eyebrow fade-in" style={{ "--delay": "0s" }}>
-          Brand · Web · UI/UX — AI-powered creative studio
+          Brand · Web · UI/UX · AI-powered creative studio
         </p>
         <h1 id="hero-title" className="mx-auto mt-6 max-w-6xl font-display text-[clamp(2.9rem,7vw,8rem)] font-semibold leading-[1] tracking-[-0.04em]">
           <span className="rise" style={{ "--i": 0 }}>
@@ -76,7 +76,7 @@ export default function Hero() {
           </span>
         </h1>
         <p className="fade-in mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ash" style={{ "--delay": "0.55s" }}>
-          Brand identities, custom websites and the monthly care that keeps them strong — designed, built and guarded by Hiran Anuraja.
+          Brand identities, custom websites and the monthly care that keeps them strong. Designed, built and guarded by Hiran Anuraja.
         </p>
       </div>
 

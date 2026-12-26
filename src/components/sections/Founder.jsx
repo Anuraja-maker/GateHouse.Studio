@@ -8,7 +8,7 @@ const FACTS = [
   ["4+ years", "50+ projects across banking, fintech, enterprise, fitness, gaming and wellbeing"],
   ["Lead roles", "Lead designer at Epic Lanka, UI/UX team lead at codeLantic, UI/UX engineer at BotCalm"],
   ["Teacher", "UI/UX lecturer and mentor"],
-  ["Designs & codes", "Angular, React · BSc (Hons) IT, Interactive Media — SLIIT"],
+  ["Designs & codes", "Angular, React · BSc (Hons) IT, Interactive Media, SLIIT"],
 ];
 
 export default function Founder() {
@@ -31,7 +31,7 @@ export default function Founder() {
         </figure>
         <div className="md:col-span-7">
           <p className="reveal eyebrow mb-5">
-            <span className="text-ash">04 — </span>Who's at the gate
+            <span className="text-ash">04 / </span>Who's at the gate
           </p>
           <h2 id="founder-title" className="reveal h-section" style={{ "--i": 1 }}>
             {STUDIO.founder}
@@ -43,7 +43,7 @@ export default function Founder() {
           </p>
           <p className="reveal mt-6 max-w-xl text-xl leading-relaxed text-bone/90" style={{ "--i": 3 }}>
             I see the whole system before I touch a single screen: how people, product and brand connect. Then I break the messy
-            problem into its parts and find the clearest solution — fast. Gatehouse brings that thinking, plus premium craft, to
+            problem into its parts and find the clearest solution, fast. Gatehouse brings that thinking, plus premium craft, to
             founders and brands around the world.
           </p>
           <dl className="mt-10 grid gap-x-8 sm:grid-cols-2">

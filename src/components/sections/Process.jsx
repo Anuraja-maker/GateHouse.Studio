@@ -38,7 +38,7 @@ export default function Process() {
                   {step.text}
                 </p>
                 <p className="mt-4 text-xs leading-relaxed text-stone transition-all duration-500 group-hover:text-ash group-focus-visible:text-ash [@media(hover:hover)]:max-h-0 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:max-h-24 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:max-h-24 [@media(hover:hover)]:group-focus-visible:opacity-100">
-                  <span className="font-mono uppercase tracking-[0.16em] text-black transition-colors duration-500 group-hover:text-bone group-focus-visible:text-bone">AI — </span>
+                  <span className="font-mono uppercase tracking-[0.16em] text-black transition-colors duration-500 group-hover:text-bone group-focus-visible:text-bone">AI: </span>
                   {step.ai}
                 </p>
               </div>

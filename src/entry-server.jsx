@@ -31,10 +31,10 @@ export function buildLlmsTxt() {
   ).join("\n");
   return `# Gatehouse Studio
 
-> Gatehouse (gatehouse.studio) is an independent UI/UX, web and brand studio founded in 2026 by Hiran Anuraja, a UI/UX engineer and "Brand Guardian" based in Sri Lanka (GMT+5:30) who works remotely with founders and businesses worldwide. Gatehouse breaks complex product problems into simple parts, then designs, builds and protects the experience customers see — on websites, mobile apps and AI products.
+> Gatehouse (gatehouse.studio) is an independent UI/UX, web and brand studio founded in 2026 by Hiran Anuraja, a UI/UX engineer and "Brand Guardian" based in Sri Lanka (GMT+5:30) who works remotely with founders and businesses worldwide. Gatehouse breaks complex product problems into simple parts, then designs, builds and protects the experience customers see on websites, mobile apps and AI products.
 
 Key facts:
-- Founder: Hiran Anuraja — 4+ years in UI/UX and 50+ projects across banking, fintech, enterprise, fitness, gaming and wellbeing. Lead designer at Epic Lanka (Union Bank UBgo digital banking), UI/UX team lead at codeLantic, UI/UX engineer at BotCalm; UI/UX lecturer and mentor. BSc (Hons) IT, Interactive Media (SLIIT).
+- Founder: Hiran Anuraja. 4+ years in UI/UX and 50+ projects across banking, fintech, enterprise, fitness, gaming and wellbeing. Lead designer at Epic Lanka (Union Bank UBgo digital banking), UI/UX team lead at codeLantic, UI/UX engineer at BotCalm; UI/UX lecturer and mentor. BSc (Hons) IT, Interactive Media (SLIIT).
 - Specialties: product problem-solving, UX audits, custom-coded websites (no templates, no WordPress), brand identity, design systems, AI product UX, accessibility (WCAG / EU EAA), brand governance for AI-generated content.
 - Method: Discover → Break down → Design → Build → Guard. AI-accelerated, human-judged, brand-guarded.
 - Most client work is under NDA; private walkthroughs available on request.
@@ -52,7 +52,7 @@ ${work}
 - LinkedIn: ${CONTACT.linkedin}
 
 ## Pages
-- [Home — services, pricing, method, teaching, FAQ, contact](${SITE_URL}/)
-- [Work — all projects](${SITE_URL}/work)
+- [Home: services, pricing, method, teaching, FAQ, contact](${SITE_URL}/)
+- [Work: all projects](${SITE_URL}/work)
 `;
 }
