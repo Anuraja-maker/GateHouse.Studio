@@ -38,7 +38,7 @@ const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: STUDIO.founder,
-  jobTitle: "Founder, UI/UX Engineer & Brand Guardian",
+  jobTitle: "Founder, problem solver and system thinker — UI/UX Engineer & Brand Guardian",
   worksFor: { "@id": ORG_ID },
   url: SITE_URL,
   image: `${SITE_URL}${portrait}`,

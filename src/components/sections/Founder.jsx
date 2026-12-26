@@ -36,9 +36,15 @@ export default function Founder() {
           <h2 id="founder-title" className="reveal h-section" style={{ "--i": 1 }}>
             {STUDIO.founder}
           </h2>
-          <p className="reveal mt-6 max-w-xl text-xl leading-relaxed text-bone/90" style={{ "--i": 2 }}>
-            My strength is thinking deeply: taking a messy problem, breaking it into its parts and finding the clearest solution — fast.
-            Gatehouse brings that thinking, plus premium craft, to founders and brands around the world.
+          <p className="reveal mt-4 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-ash md:text-5xl" style={{ "--i": 2 }}>
+            Problem solver.
+            <br />
+            <span className="text-orange">System thinker.</span>
+          </p>
+          <p className="reveal mt-6 max-w-xl text-xl leading-relaxed text-bone/90" style={{ "--i": 3 }}>
+            I see the whole system before I touch a single screen: how people, product and brand connect. Then I break the messy
+            problem into its parts and find the clearest solution — fast. Gatehouse brings that thinking, plus premium craft, to
+            founders and brands around the world.
           </p>
           <dl className="mt-10 grid gap-x-8 sm:grid-cols-2">
             {FACTS.map(([k, v], i) => (

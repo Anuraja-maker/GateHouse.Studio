@@ -9,7 +9,7 @@ export const STUDIO = {
   founded: 2026,
   foundedRoman: "MMXXVI",
   founder: "Hiran Anuraja",
-  founderRole: "Founder · UI/UX Engineer · Brand Guardian",
+  founderRole: "Founder · Problem solver · System thinker",
   location: "Sri Lanka · Working worldwide",
   timezone: "GMT+5:30",
 };
