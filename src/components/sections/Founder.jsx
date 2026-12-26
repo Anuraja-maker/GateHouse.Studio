@@ -1,4 +1,3 @@
-import ImageSlot from "../common/ImageSlot.jsx";
 import { STUDIO, CONTACT } from "../../utils/constants.js";
 import portrait from "../../assets/images/hiran-portrait.webp";
 
@@ -6,41 +5,51 @@ import portrait from "../../assets/images/hiran-portrait.webp";
 const PORTRAIT = { src: portrait, alt: "Portrait of Hiran Anuraja, founder of Gatehouse" };
 
 const FACTS = [
-  "4+ years · 50+ projects across banking, fintech, enterprise, fitness, gaming and wellbeing",
-  "Lead designer at Epic Lanka, UI/UX team lead at codeLantic, UI/UX engineer at BotCalm",
-  "UI/UX lecturer and mentor",
-  "Designs and codes (Angular, React) · BSc (Hons) IT, Interactive Media — SLIIT",
+  ["4+ years", "50+ projects across banking, fintech, enterprise, fitness, gaming and wellbeing"],
+  ["Lead roles", "Lead designer at Epic Lanka, UI/UX team lead at codeLantic, UI/UX engineer at BotCalm"],
+  ["Teacher", "UI/UX lecturer and mentor"],
+  ["Designs & codes", "Angular, React · BSc (Hons) IT, Interactive Media — SLIIT"],
 ];
 
 export default function Founder() {
   return (
-    <section aria-labelledby="founder-title" className="border-b-4 border-black py-12">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-12">
-        <div className="w-44 md:col-span-3 md:w-auto">
-          <ImageSlot src={PORTRAIT.src} alt={PORTRAIT.alt} art="arch" ratio="aspect-square" label="Your portrait" className="shadow-hard-lg" position="center 30%" />
-        </div>
-        <div className="md:col-span-9">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em]">
-            <span className="font-bold">V ·</span> Who's at the gate
+    <section aria-labelledby="founder-title" className="py-24 md:py-32">
+      <div className="wrap grid items-center gap-12 md:grid-cols-12 md:gap-16">
+        <figure className="reveal group relative md:col-span-5">
+          <div className="relative aspect-[4/5] overflow-hidden bg-coal">
+            <img
+              src={PORTRAIT.src}
+              alt={PORTRAIT.alt}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover grayscale transition-all duration-[1.2s] group-hover:scale-[1.03] group-hover:grayscale-0"
+              style={{ objectPosition: "center 30%" }}
+            />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-orange" />
+          </div>
+          <figcaption className="label mt-3">{STUDIO.founderRole}</figcaption>
+        </figure>
+        <div className="md:col-span-7">
+          <p className="reveal eyebrow mb-5">
+            <span className="text-ash">04 — </span>Who's at the gate
           </p>
-          <h2 id="founder-title" className="font-display text-3xl font-bold md:text-4xl">
+          <h2 id="founder-title" className="reveal h-section" style={{ "--i": 1 }}>
             {STUDIO.founder}
           </h2>
-          <p className="mt-1 font-mono text-xs uppercase tracking-widest">{STUDIO.founderRole}</p>
-          <p className="mt-5 max-w-2xl text-lg">
-            My strength is thinking deeply: taking a messy problem, breaking it into its parts and finding the clearest
-            solution — fast. Gatehouse exists to bring that thinking, plus premium craft, to founders and brands around
-            the world.
+          <p className="reveal mt-6 max-w-xl text-xl leading-relaxed text-bone/90" style={{ "--i": 2 }}>
+            My strength is thinking deeply: taking a messy problem, breaking it into its parts and finding the clearest solution — fast.
+            Gatehouse brings that thinking, plus premium craft, to founders and brands around the world.
           </p>
-          <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-            {FACTS.map((f) => (
-              <li key={f} className="border-l-4 border-black pl-3 text-sm">
-                {f}
-              </li>
+          <dl className="mt-10 grid gap-x-8 sm:grid-cols-2">
+            {FACTS.map(([k, v], i) => (
+              <div key={k} className="reveal border-t border-line py-4" style={{ "--i": i }}>
+                <dt className="label">{k}</dt>
+                <dd className="mt-1 text-sm text-bone/85">{v}</dd>
+              </div>
             ))}
-          </ul>
-          <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="link-invert mt-6 inline-block font-mono text-xs font-bold uppercase tracking-widest">
-            LinkedIn profile →
+          </dl>
+          <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="reveal link-line mt-8 inline-block font-mono text-xs uppercase tracking-[0.2em]">
+            LinkedIn profile ↗
           </a>
         </div>
       </div>

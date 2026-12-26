@@ -1,17 +1,27 @@
-export default function SectionHeading({ numeral, eyebrow, title, intro, id, align = "left", children }) {
+// Section title block: mono eyebrow with number, big Outfit heading, short intro.
+// `light` → for bone sections.
+export default function SectionHeading({ numeral, eyebrow, title, intro, id, light = false, children }) {
   return (
-    <div className={`mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between ${align === "center" ? "text-center" : ""}`}>
-      <div className="max-w-2xl">
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em]">
-          {numeral && <span className="font-bold">{numeral} · </span>}
+    <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-3xl">
+        <p className="reveal eyebrow mb-5">
+          {numeral && <span className={light ? "text-stone" : "text-ash"}>{numeral} — </span>}
           {eyebrow}
         </p>
-        <h2 id={id} className="font-display text-3xl font-bold leading-tight md:text-4xl">
+        <h2 id={id} className={`reveal h-section ${light ? "text-black" : "text-bone"}`} style={{ "--i": 1 }}>
           {title}
         </h2>
-        {intro && <p className="mt-3 text-base md:text-lg">{intro}</p>}
+        {intro && (
+          <p className={`reveal mt-5 max-w-xl text-lg leading-relaxed ${light ? "text-stone" : "text-ash"}`} style={{ "--i": 2 }}>
+            {intro}
+          </p>
+        )}
       </div>
-      {children}
+      {children && (
+        <div className="reveal" style={{ "--i": 2 }}>
+          {children}
+        </div>
+      )}
     </div>
   );
 }

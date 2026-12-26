@@ -4,73 +4,70 @@ import useGoTo from "../../hooks/useGoTo.js";
 import { SERVICES, CUSTOM_QUOTE_OPTION } from "../../data/services.js";
 import { whatsappLink, FREE_CALL_MESSAGE } from "../../services/contactService.js";
 
-function ServiceCard({ service }) {
+// Editorial price list: one row per service. Hover/focus reveals what's included.
+function ServiceRow({ service, index }) {
   const goTo = useGoTo();
-  const dark = service.featured;
+  const isCall = service.action === "free-call";
+  const onClick = () => (isCall ? window.open(whatsappLink(FREE_CALL_MESSAGE), "_blank", "noopener") : goTo("contact", { service: service.name }));
+
   return (
-    <article
-      className={`mb-2 flex flex-col border-2 p-5 transition-transform hover:-translate-y-1 ${
-        dark ? "invert-block border-black bg-black text-white shadow-hard" : "border-black bg-white shadow-hard"
-      }`}
-    >
-      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest">
-        <span className="font-display text-base font-bold">{service.numeral}</span>
-        <span>{service.duration}</span>
-      </div>
-      <h3 className="mt-4 text-lg font-bold leading-snug">{service.name}</h3>
-      <p className="mt-1 font-display text-2xl font-bold">{service.price}</p>
-      <p className="mt-3 text-sm">{service.summary}</p>
-      <ul className="mt-4 space-y-1 font-mono text-[11px] uppercase tracking-wide">
-        {service.includes.map((i) => (
-          <li key={i}>▪ {i}</li>
-        ))}
-      </ul>
-      <div className="mt-auto pt-5">
-        {service.action === "free-call" ? (
-          <Button variant="light" href={whatsappLink(FREE_CALL_MESSAGE)} className="w-full">
-            {service.cta}
-          </Button>
-        ) : (
-          <Button variant="outline" className="w-full" onClick={() => goTo("contact", { service: service.name })}>
-            {service.cta}
-          </Button>
-        )}
-      </div>
-    </article>
+    <li className="reveal" style={{ "--i": index % 4 }}>
+      <button
+        type="button"
+        onClick={onClick}
+        className="group grid w-full cursor-pointer grid-cols-12 items-start gap-x-4 gap-y-2 border-b border-line py-7 text-left transition-colors duration-500 hover:bg-coal md:items-center md:px-4"
+        aria-label={`${service.name}, ${service.price}. ${service.cta}`}
+      >
+        <span className="col-span-2 font-mono text-xs text-ash md:col-span-1">{String(index + 1).padStart(2, "0")}</span>
+        <span className="col-span-10 md:col-span-5">
+          <span className="block font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-orange md:text-3xl">
+            {service.name}
+          </span>
+          <span className="mt-2 block max-w-md text-sm leading-relaxed text-ash">{service.summary}</span>
+          <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ash md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-500 md:group-hover:mt-3 md:group-hover:max-h-12 md:group-hover:opacity-100">
+            {service.includes.map((i) => (
+              <span key={i}>+ {i}</span>
+            ))}
+          </span>
+        </span>
+        <span className="label col-span-5 col-start-3 md:col-span-2 md:col-start-auto">{service.duration}</span>
+        <span className="col-span-5 text-right font-display text-xl font-semibold tracking-tight md:col-span-3 md:text-2xl">{service.price}</span>
+        <span
+          aria-hidden="true"
+          className="col-span-1 hidden h-10 w-10 place-items-center justify-self-end rounded-full border border-line text-bone transition-all duration-500 group-hover:border-orange group-hover:bg-orange group-hover:text-black md:grid"
+        >
+          →
+        </span>
+      </button>
+    </li>
   );
 }
 
 export default function Services() {
   const goTo = useGoTo();
   return (
-    <section id="services" aria-labelledby="services-title" className="border-b-4 border-black py-12">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="services" aria-labelledby="services-title" className="py-24 md:py-32">
+      <div className="wrap">
         <SectionHeading
           id="services-title"
-          numeral="II"
+          numeral="01"
           eyebrow="Services & pricing"
           title="Clear services. Clear prices."
-          intro="Start with a free 20-minute call. Every project gets a fixed quote before work begins."
+          intro="Start with a free 20-minute call. Every project gets a fixed written quote before any work begins."
         />
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-widest sm:hidden">Swipe to see all services →</p>
-        <div className="swipe-row sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((s) => (
-            <ServiceCard key={s.id} service={s} />
+        <ul className="border-t border-line">
+          {SERVICES.map((s, i) => (
+            <ServiceRow key={s.id} service={s} index={i} />
           ))}
-          <article className="mb-2 flex flex-col justify-between border-2 border-dashed border-black p-5">
-            <div>
-              <p className="font-display text-base font-bold">VIII</p>
-              <h3 className="mt-4 text-lg font-bold">Custom quotation</h3>
-              <p className="mt-3 text-sm">
-                Something bigger, different, or a mix of services? Tell me what you need and get a tailored quote.
-              </p>
-            </div>
-            <Button variant="solid" className="mt-5 w-full" onClick={() => goTo("contact", { service: CUSTOM_QUOTE_OPTION })}>
-              Get a custom quote
-            </Button>
-          </article>
+        </ul>
+        <div className="reveal mt-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <p className="max-w-lg text-ash">
+            <span className="text-bone">Something bigger or different?</span> Tell me what you need and get a tailored quote. Prices in USD.
+          </p>
+          <Button variant="outline" arrow onClick={() => goTo("contact", { service: CUSTOM_QUOTE_OPTION })}>
+            Get a custom quote
+          </Button>
         </div>
-        <p className="mt-6 font-mono text-xs uppercase tracking-widest">Prices in USD · Final price confirmed in writing before any work starts</p>
       </div>
     </section>
   );

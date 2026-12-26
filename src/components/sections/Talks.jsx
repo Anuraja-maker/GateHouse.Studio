@@ -17,40 +17,50 @@ const TOPICS = ["UI/UX lectures & guest sessions", "Real project walkthroughs", 
 
 export default function Talks() {
   return (
-    <section id="talks" aria-labelledby="talks-title" className="border-b-4 border-black py-12">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-12">
+    <section id="talks" aria-labelledby="talks-title" className="border-t border-line py-24 md:py-32">
+      <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em]">
-            <span className="font-bold">VI ·</span> Beyond the screen
+          <p className="reveal eyebrow mb-5">
+            <span className="text-ash">05 — </span>Beyond the screen
           </p>
-          <h2 id="talks-title" className="font-display text-3xl font-bold md:text-4xl">
+          <h2 id="talks-title" className="reveal h-section" style={{ "--i": 1 }}>
             Teaching & mentoring.
           </h2>
-          <p className="mt-4">
+          <p className="reveal mt-6 leading-relaxed text-ash" style={{ "--i": 2 }}>
             Good design grows when it's shared. Alongside client work I lecture UI/UX and lead sessions for students and design
             teams — from walking through real product work to the soft skills every designer needs.
           </p>
-          <ul className="mt-5 space-y-2">
+          <ul className="reveal mt-8 border-t border-line" style={{ "--i": 3 }}>
             {TOPICS.map((t) => (
-              <li key={t} className="border-l-4 border-black pl-3 text-sm font-bold">{t}</li>
+              <li key={t} className="border-b border-line py-3 text-sm text-bone/85">
+                {t}
+              </li>
             ))}
           </ul>
           <Button
             variant="outline"
             href={whatsappLink("Hi Hiran, I'd like to invite you to run a UI/UX session for our team/students. Details: ")}
-            className="mt-6"
+            className="reveal mt-8"
+            arrow
           >
             Invite me to speak
           </Button>
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-8">
-          {PHOTOS.map((p) => (
-            <figure key={p.caption}>
-              <div className="aspect-square overflow-hidden border-2 border-black shadow-hard">
-                <img src={p.src} alt={p.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" style={p.big ? { objectPosition: "center 30%" } : undefined} />
+          {PHOTOS.map((p, i) => (
+            <figure key={p.caption} className="reveal group" style={{ "--i": i }}>
+              <div className="aspect-square overflow-hidden bg-coal">
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover grayscale transition-all duration-[1.2s] group-hover:scale-[1.04] group-hover:grayscale-0"
+                  style={p.big ? { objectPosition: "center 30%" } : undefined}
+                />
               </div>
-              <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-widest">{p.caption}</figcaption>
+              <figcaption className="label mt-3">{p.caption}</figcaption>
             </figure>
           ))}
         </div>

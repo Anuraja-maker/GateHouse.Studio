@@ -1,53 +1,65 @@
 @import "tailwindcss";
 
-/* Fonts (bundled locally, latin subset only) — Roman display + futuristic body/mono */
-@import "@fontsource/cinzel/latin-500.css";
-@import "@fontsource/cinzel/latin-700.css";
-@import "@fontsource/space-grotesk/latin-400.css";
-@import "@fontsource/space-grotesk/latin-500.css";
-@import "@fontsource/space-grotesk/latin-700.css";
+/* Fonts (bundled locally) — Outfit headings, Inter body, Space Mono labels, Cinzel logo only */
+@import "@fontsource-variable/outfit/wght.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-600.css";
 @import "@fontsource/space-mono/latin-400.css";
 @import "@fontsource/space-mono/latin-700.css";
+@import "@fontsource/cinzel/latin-700.css";
 
+/*
+ * Gatehouse Style v3 — 60 / 30 / 10
+ *   60% Black  #0B0B0B  backgrounds
+ *   30% Bone   #F5F3EF  text, light sections, tiles
+ *   10% Orange #FF4F1F  main button, one key word, small accents
+ * Contrast: bone on black 17.8:1 · orange on black 6.0:1 · black on orange 6.0:1.
+ * White text on orange is only 3:1 → use black text on orange.
+ */
 @theme {
-  /* Strict monochrome: remove every default color, keep only black and white */
   --color-*: initial;
-  --color-black: #000000;
+  --color-black: #0b0b0b;
+  --color-coal: #141414; /* raised surfaces on black */
+  --color-bone: #f5f3ef;
+  --color-ash: #8a8780; /* secondary text on black (5.5:1) */
+  --color-stone: #5c5a55; /* secondary text on bone (6.4:1) */
+  --color-orange: #ff4f1f;
+  --color-line: rgb(245 243 239 / 0.14);
+  --color-line-dark: rgb(11 11 11 / 0.14);
   --color-white: #ffffff;
 
-  --font-display: "Cinzel", "Trajan Pro", Georgia, serif; /* Roman inscription capitals */
-  --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; /* futuristic grotesk */
+  --font-display: "Outfit Variable", "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Space Mono", "Courier New", monospace;
+  --font-logo: "Cinzel", "Trajan Pro", Georgia, serif;
 
-  --shadow-hard: 4px 4px 0 0 #000;
-  --shadow-hard-lg: 8px 8px 0 0 #000;
-  --shadow-hard-white: 4px 4px 0 0 #fff;
+  --ease-gate: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    background: #0b0b0b;
   }
   body {
-    @apply bg-white text-black font-sans antialiased;
+    @apply bg-black text-bone font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.03em;
   }
   ::placeholder {
-    color: #000;
+    color: #8a8780;
     opacity: 1;
   }
-  input:focus::placeholder,
-  textarea:focus::placeholder {
-    color: #fff;
-  }
   ::selection {
-    @apply bg-black text-white;
+    @apply bg-orange text-black;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-black;
-  }
-  .invert-block :focus-visible {
-    @apply outline-white;
+    @apply outline-2 outline-offset-2 outline-orange;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -63,23 +75,156 @@
 }
 
 @layer components {
-  /* Futuristic dot grid, black on white only */
-  .dot-grid {
-    background-image: radial-gradient(#000 1px, transparent 1px);
-    background-size: 20px 20px;
+  .wrap {
+    @apply mx-auto max-w-[1240px] px-5 md:px-8;
   }
-  .dot-grid-white {
-    background-image: radial-gradient(#fff 1px, transparent 1px);
-    background-size: 20px 20px;
+  /* Space Mono label above headings */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.22em] text-orange;
   }
-  /* Mobile: swipeable row. Tablet/desktop: normal grid (add sm:grid-cols-* next to it). */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-ash;
+  }
+  .h-section {
+    @apply font-display text-4xl font-semibold leading-[1.02] md:text-6xl;
+  }
+  /* Mobile: swipeable row. Tablet/desktop: grid (add sm:grid-cols-*). */
   .swipe-row {
-    @apply -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:scroll-px-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0;
+    @apply -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:scroll-px-0 sm:grid sm:gap-0 sm:overflow-visible sm:px-0 sm:pb-0;
   }
   .swipe-row > * {
     @apply w-[82%] shrink-0 snap-start sm:w-auto;
   }
-  .link-invert {
-    @apply underline underline-offset-4 decoration-2 hover:bg-black hover:text-white;
+  .link-line {
+    @apply relative inline-block text-bone no-underline;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s var(--ease-gate), color 0.2s;
+  }
+  .link-line:hover {
+    background-size: 100% 1px;
+  }
+  /* Cross marker at grid intersections */
+  .cross {
+    @apply pointer-events-none absolute z-10 h-[9px] w-[9px];
+  }
+  .cross::before,
+  .cross::after {
+    content: "";
+    @apply absolute bg-bone/70;
+  }
+  .cross::before {
+    left: 4px;
+    top: 0;
+    width: 1px;
+    height: 9px;
+  }
+  .cross::after {
+    top: 4px;
+    left: 0;
+    width: 9px;
+    height: 1px;
   }
 }
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
+/* Scroll reveal. Only hidden when JS runs (html.js is set in index.html),
+   so prerendered pages stay readable for crawlers and no-JS visitors. */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-gate), transform 0.9s var(--ease-gate);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+html.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headline lines rising from a mask */
+.rise {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.rise > span {
+  display: inline-block;
+  animation: rise 1.1s var(--ease-gate) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+}
+@keyframes rise {
+  from {
+    transform: translateY(108%);
+  }
+}
+.fade-in {
+  animation: fade 1s ease both;
+  animation-delay: var(--delay, 0.5s);
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hero gate grid: black shutters lift off each cell, then content tiles rise */
+.gate-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0b0b0b;
+  transform-origin: top;
+  animation: gate-open 0.95s cubic-bezier(0.6, 0, 0.2, 1) both;
+  animation-delay: calc(0.55s + var(--d, 0) * 50ms);
+}
+@keyframes gate-open {
+  to {
+    transform: scaleY(0);
+  }
+}
+.gate-tile {
+  animation: tile-in 0.8s var(--ease-gate) both;
+  animation-delay: calc(1.45s + var(--t, 0) * 140ms);
+}
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Slow marquee */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .gate-cell::after {
+    display: none;
+  }
+}
+
+/* Line that draws across when its .reveal parent comes into view */
+html.js .reveal .draw {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-gate) 0.2s;
+}
+html.js .reveal.is-in .draw {
+  transform: none;
+}
+

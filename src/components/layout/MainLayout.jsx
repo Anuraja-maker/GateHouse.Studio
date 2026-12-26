@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar.jsx";
 import Footer from "./Footer.jsx";
 import useSeo from "../../hooks/useSeo.js";
+import useReveal from "../../hooks/useReveal.js";
 
 // Scrolls to a Home section when asked (router state or #hash), otherwise to the top on page change.
 function ScrollManager() {
@@ -20,6 +21,7 @@ function ScrollManager() {
 
 export default function MainLayout() {
   useSeo();
+  useReveal();
   return (
     <>
       <ScrollManager />

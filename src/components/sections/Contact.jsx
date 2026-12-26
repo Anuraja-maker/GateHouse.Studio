@@ -3,43 +3,49 @@ import { CONTACT } from "../../utils/constants.js";
 import { emailLink, phoneLink, whatsappLink, FREE_CALL_MESSAGE } from "../../services/contactService.js";
 
 const OPTIONS = [
-  { label: "Free 20-min call", value: "Book on WhatsApp →", href: () => whatsappLink(FREE_CALL_MESSAGE), external: true },
+  { label: "Free 20-min call", value: "Book on WhatsApp", href: () => whatsappLink(FREE_CALL_MESSAGE), external: true },
   { label: "Email", value: CONTACT.email, href: () => emailLink("Project enquiry — Gatehouse") },
   { label: "Call / WhatsApp", value: CONTACT.phoneDisplay, href: phoneLink },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="invert-block bg-black py-12 text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em]">
-            <span className="font-bold">VIII ·</span> Start here
-          </p>
-          <h2 id="contact-title" className="font-display text-4xl font-bold leading-tight md:text-5xl">
-            Let's open the gate.
-          </h2>
-          <p className="mt-4 text-lg">
-            Book a free 20-minute call, or send a few details for a custom quote. I reply within one working day.
-          </p>
-          <ul className="mt-8 border-t-2 border-white">
-            {OPTIONS.map((o) => (
-              <li key={o.label} className="border-b-2 border-white">
-                <a
-                  href={o.href()}
-                  {...(o.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex flex-col gap-1 py-4 hover:bg-white hover:px-3 hover:text-black sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest">{o.label}</span>
-                  <span className="break-all text-lg font-bold">{o.value}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 font-mono text-xs uppercase tracking-widest">Sri Lanka · GMT+5:30 · Calls across US, UK & EU hours</p>
-        </div>
-        <div className="lg:col-span-7">
-          <QuoteForm />
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-24 md:py-32">
+      <div className="wrap">
+        <p className="reveal eyebrow mb-5">
+          <span className="text-ash">07 — </span>Start here
+        </p>
+        <h2 id="contact-title" className="reveal font-display text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.95] tracking-[-0.045em]" style={{ "--i": 1 }}>
+          Let's open
+          <br />
+          the <span className="text-orange">gate.</span>
+        </h2>
+        <div className="mt-16 grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="reveal text-lg leading-relaxed text-ash">
+              Book a free 20-minute call, or send a few details for a custom quote. I reply within one working day.
+            </p>
+            <ul className="reveal mt-10 border-t border-line" style={{ "--i": 1 }}>
+              {OPTIONS.map((o) => (
+                <li key={o.label} className="border-b border-line">
+                  <a
+                    href={o.href()}
+                    {...(o.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex flex-col gap-1 py-5 no-underline sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <span className="label">{o.label}</span>
+                    <span className="break-all text-lg text-bone transition-colors group-hover:text-orange">
+                      {o.value} <span aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="label mt-6">Sri Lanka · GMT+5:30 · Calls across US, UK & EU hours</p>
+          </div>
+          <div className="reveal lg:col-span-7" style={{ "--i": 2 }}>
+            <QuoteForm />
+          </div>
         </div>
       </div>
     </section>

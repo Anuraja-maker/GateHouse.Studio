@@ -1,8 +1,9 @@
-// Gatehouse mark: a Roman arch (the gate) cut from a solid block, with a
-// thin "horizon" line above it — ancient form, futuristic restraint.
-export function LogoMark({ size = 32, inverted = false, className = "" }) {
-  const block = inverted ? "#fff" : "#000";
-  const cut = inverted ? "#000" : "#fff";
+// Gatehouse mark: an arched door (the gate) cut from a solid square, with a lintel bar above it.
+//   on black (default) → Bone square, Black arch
+//   on light (`light`) → Black square, Bone arch
+export function LogoMark({ size = 32, light = false, className = "" }) {
+  const block = light ? "#0B0B0B" : "#F5F3EF";
+  const cut = light ? "#F5F3EF" : "#0B0B0B";
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className={className}>
       <rect width="40" height="40" fill={block} />
@@ -12,14 +13,14 @@ export function LogoMark({ size = 32, inverted = false, className = "" }) {
   );
 }
 
-export default function Logo({ inverted = false, showDomain = true }) {
+export default function Logo({ light = false, showDomain = true }) {
   return (
-    <span className="inline-flex items-center gap-3">
-      <LogoMark inverted={inverted} />
+    <span className={`inline-flex items-center gap-3 ${light ? "text-black" : "text-bone"}`}>
+      <LogoMark light={light} />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-lg font-bold tracking-[0.18em]">GATEHOUSE</span>
+        <span className="font-logo text-[17px] font-bold tracking-[0.18em]">GATEHOUSE</span>
         {showDomain && (
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em]">.studio</span>
+          <span className={`mt-1 font-mono text-[9px] uppercase tracking-[0.3em] ${light ? "text-stone" : "text-ash"}`}>.studio</span>
         )}
       </span>
     </span>

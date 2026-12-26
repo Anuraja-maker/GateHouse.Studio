@@ -23,40 +23,58 @@ function NavItem({ link, onNavigate, className }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
-
-  const linkClass = "px-2 py-1 font-mono text-xs font-bold uppercase tracking-widest hover:bg-black hover:text-white";
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-black bg-white">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-black focus:p-2 focus:text-white">
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-500 ${
+        scrolled || open ? "border-b border-line bg-black/85 backdrop-blur-md" : "border-b border-transparent bg-black"
+      }`}
+    >
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-orange focus:p-2 focus:text-black">
         Skip to content
       </a>
-      <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+      <nav aria-label="Main" className="wrap flex h-20 items-center justify-between gap-6">
         <Link to="/" aria-label="Gatehouse — home" className="no-underline">
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-3 lg:flex">
+        <ul className="hidden items-center gap-9 lg:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.label}>
-              <NavItem link={l} className={linkClass} />
+              <NavItem link={l} className="link-line text-sm text-bone/80 hover:text-bone" />
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
+          <a
+            href={whatsappLink(FREE_CALL_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Message on WhatsApp"
+            className="grid h-11 w-11 place-items-center rounded-md bg-orange text-black no-underline transition-colors duration-300 hover:bg-bone max-sm:hidden"
+          >
+            →
+          </a>
           <Button variant="solid" href={whatsappLink(FREE_CALL_MESSAGE)} className="max-sm:hidden">
-            Free 20-min call
+            Start a project
           </Button>
           <button
             type="button"
-            className="border-2 border-black px-3 py-2 font-mono text-xs font-bold uppercase lg:hidden hover:bg-black hover:text-white"
+            className="h-11 rounded-md border border-line px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-bone hover:border-bone lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -67,15 +85,19 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="invert-block absolute inset-x-0 top-full z-30 flex h-screen flex-col bg-black px-6 py-8 text-white lg:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full z-30 flex h-[calc(100dvh-5rem)] flex-col bg-black px-5 py-8 lg:hidden">
           <ul className="flex flex-col">
             {NAV_LINKS.map((l) => (
-              <li key={l.label} className="border-b-2 border-white">
-                <NavItem link={l} onNavigate={() => setOpen(false)} className="block py-4 font-display text-3xl font-bold hover:bg-white hover:text-black" />
+              <li key={l.label} className="border-b border-line">
+                <NavItem
+                  link={l}
+                  onNavigate={() => setOpen(false)}
+                  className="flex items-baseline justify-between py-5 font-display text-4xl font-semibold tracking-tight text-bone hover:text-orange"
+                />
               </li>
             ))}
           </ul>
-          <Button variant="light" href={whatsappLink(FREE_CALL_MESSAGE)} className="mt-8">
+          <Button variant="solid" href={whatsappLink(FREE_CALL_MESSAGE)} className="mt-auto w-full" arrow>
             Book a free 20-min call
           </Button>
         </div>

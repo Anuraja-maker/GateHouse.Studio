@@ -41,17 +41,17 @@ export default function QuoteForm() {
 
   if (ready) {
     return (
-      <div className="border-2 border-black bg-white p-6 text-black shadow-hard-white" aria-live="polite">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest">Step 2 of 2</p>
-        <h3 className="mt-2 text-2xl font-bold">Your request is ready — choose how to send it.</h3>
-        <pre className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap border-2 border-black p-3 font-mono text-xs">{message}</pre>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <Button variant="solid" href={whatsappLink(message)}>Send on WhatsApp</Button>
+      <div className="border border-line bg-coal p-6 md:p-10" aria-live="polite">
+        <p className="eyebrow">Step 2 of 2</p>
+        <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">Your request is ready — choose how to send it.</h3>
+        <pre className="mt-6 max-h-56 overflow-auto whitespace-pre-wrap border border-line bg-black p-4 font-mono text-xs text-bone/85">{message}</pre>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <Button variant="solid" href={whatsappLink(message)} arrow>Send on WhatsApp</Button>
           <Button variant="outline" href={emailLink(`Quote request — ${form.service}`, message)}>Send by email</Button>
           <Button variant="outline" type="button" onClick={copy}>{copied ? "Copied ✓" : "Copy message"}</Button>
           <Button variant="outline" type="button" onClick={() => setReady(false)}>← Edit request</Button>
         </div>
-        <p className="mt-4 text-xs italic">
+        <p className="mt-5 text-xs text-ash">
           If your email app doesn't open, copy the message and send it to {CONTACT.email}. I reply within one working day.
         </p>
       </div>
@@ -60,14 +60,14 @@ export default function QuoteForm() {
 
   return (
     <form
-      className="grid gap-4 border-2 border-black bg-white p-6 text-black shadow-hard-white sm:grid-cols-2"
+      className="grid gap-x-8 gap-y-7 border border-line bg-coal p-6 sm:grid-cols-2 md:p-10"
       onSubmit={(e) => {
         e.preventDefault();
         setCopied(false);
         setReady(true);
       }}
     >
-      <p className="font-mono text-xs font-bold uppercase tracking-widest sm:col-span-2">Custom quotation · Step 1 of 2</p>
+      <p className="eyebrow sm:col-span-2">Custom quotation · Step 1 of 2</p>
       <Field label="Your name" id="name" required value={form.name} onChange={update} autoComplete="name" placeholder="Jane Smith" />
       <Field label="Email" id="email" type="email" required value={form.email} onChange={update} autoComplete="email" placeholder="jane@company.com" />
       <Field label="Company / website" id="company" value={form.company} onChange={update} placeholder="company.com" />
@@ -77,8 +77,8 @@ export default function QuoteForm() {
       <div className="sm:col-span-2">
         <Field label="What do you need?" id="message" as="textarea" required value={form.message} onChange={update} placeholder="The problem, the goal, and anything I should know." />
       </div>
-      <Button variant="solid" type="submit" className="sm:col-span-2">
-        Prepare my quote request →
+      <Button variant="solid" type="submit" className="sm:col-span-2" arrow>
+        Prepare my quote request
       </Button>
     </form>
   );

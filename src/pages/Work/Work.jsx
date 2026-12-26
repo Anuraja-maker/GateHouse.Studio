@@ -12,70 +12,79 @@ export default function Work() {
 
   return (
     <>
-      <section className="border-b-4 border-black">
-        <div className="mx-auto max-w-6xl px-5 py-12">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em]">
-            <span className="font-bold">Work ·</span> Case studies
-          </p>
-          <h1 className="font-display text-4xl font-bold md:text-5xl">How problems get solved here.</h1>
-          <p className="mt-4 max-w-2xl text-lg">
-            Each project shows the full path — from the first question to the final build — with credit to the company
-            that owns the work. Click any project to open its preview.
-          </p>
-        </div>
+      <section className="wrap pb-16 pt-20 md:pb-20 md:pt-28">
+        <p className="eyebrow fade-in" style={{ "--delay": "0s" }}>
+          <span className="text-ash">Work — </span>Case studies
+        </p>
+        <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.8rem,7vw,6rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          <span className="rise" style={{ "--i": 0 }}>
+            <span>How problems get</span>
+          </span>
+          <span className="rise" style={{ "--i": 1 }}>
+            <span>
+              solved <span className="text-orange">here.</span>
+            </span>
+          </span>
+        </h1>
+        <p className="fade-in mt-7 max-w-2xl text-lg leading-relaxed text-ash" style={{ "--delay": "0.5s" }}>
+          Each project shows the full path — from the first question to the final build — with credit to the company that owns the
+          work.
+        </p>
       </section>
 
-      <section className="py-10" aria-label="Projects">
-        <div className="mx-auto max-w-6xl px-5">
-          <NdaNotice />
+      <section className="wrap pb-24" aria-label="Projects">
+        <NdaNotice />
 
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={filter === c}
-                onClick={() => setFilter(c)}
-                className={`border-2 border-black px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-widest ${
-                  filter === c ? "bg-black text-white" : "bg-white text-black hover:bg-black hover:text-white"
-                }`}
-              >
-                {c}
-              </button>
+        <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={filter === c}
+              onClick={() => setFilter(c)}
+              className={`h-10 rounded-md border px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
+                filter === c ? "border-bone bg-bone text-black" : "border-line text-bone hover:border-bone"
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} index={i} />
+          ))}
+        </div>
+
+        <section aria-labelledby="archive-title" className="mt-24 border-t border-line pt-10">
+          <h2 id="archive-title" className="eyebrow mb-8">
+            More from the archive
+          </h2>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {ARCHIVE.map((a) => (
+              <figure key={a.caption} className="reveal group">
+                <ImageSlot src={a.src} alt={a.caption} zoom />
+                <figcaption className="label mt-3">{a.caption}</figcaption>
+              </figure>
             ))}
-          </div>
-
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
-          </div>
-
-          <section aria-labelledby="archive-title" className="mt-14">
-            <h2 id="archive-title" className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.25em]">More from the archive</h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {ARCHIVE.map((a) => (
-                <figure key={a.caption}>
-                  <ImageSlot src={a.src} alt={a.caption} />
-                  <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-widest">{a.caption}</figcaption>
-                </figure>
-              ))}
-              <div className="invert-block flex aspect-[3/2] flex-col justify-between border-2 border-black bg-black p-6 text-white">
-                <p className="font-mono text-xs uppercase tracking-widest">Under NDA</p>
-                <div>
-                  <p className="font-display text-6xl font-bold">50+</p>
-                  <p className="mt-2 text-sm">projects delivered for banks, startups and enterprises — most can't be published.</p>
-                </div>
+            <div className="reveal flex aspect-[3/2] flex-col justify-between border border-line p-6">
+              <p className="label">Under NDA</p>
+              <div>
+                <p className="font-display text-6xl font-semibold tracking-tight">
+                  50<span className="text-orange">+</span>
+                </p>
+                <p className="mt-2 text-sm text-ash">projects delivered for banks, startups and enterprises — most can't be published.</p>
               </div>
             </div>
-          </section>
-
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-2 border-black p-6 shadow-hard md:flex-row md:items-center">
-            <p className="font-display text-2xl font-bold">Have a problem worth solving?</p>
-            <Button variant="solid" href={whatsappLink(FREE_CALL_MESSAGE)}>
-              Book a free 20-min call
-            </Button>
           </div>
+        </section>
+
+        <div className="reveal mt-24 flex flex-col items-start justify-between gap-6 border-t border-line pt-10 md:flex-row md:items-center">
+          <p className="font-display text-3xl font-semibold tracking-tight md:text-4xl">Have a problem worth solving?</p>
+          <Button variant="solid" href={whatsappLink(FREE_CALL_MESSAGE)} arrow>
+            Book a free 20-min call
+          </Button>
         </div>
       </section>
     </>

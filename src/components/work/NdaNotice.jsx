@@ -6,24 +6,24 @@ const WALKTHROUGH = "Hi Hiran, I'd like a private walkthrough of your work relat
 export default function NdaNotice({ compact = false }) {
   if (compact) {
     return (
-      <p className="mt-6 border-2 border-dashed border-black p-4 text-sm">
-        <strong>50+ projects delivered — most can't be shown.</strong> Much of my work for banks, fintech and enterprise
+      <p className="reveal mt-14 border-t border-line pt-6 text-sm text-ash">
+        <span className="text-bone">50+ projects delivered — most can't be shown.</span> Much of my work for banks, fintech and enterprise
         clients is under NDA. Projects here are credited to the companies that own them; ask for a private walkthrough of the rest.
       </p>
     );
   }
   return (
-    <aside aria-label="About confidential work" className="flex flex-col gap-4 border-2 border-dashed border-black p-5 md:flex-row md:items-center md:justify-between">
+    <aside aria-label="About confidential work" className="reveal flex flex-col gap-6 border-y border-line py-8 md:flex-row md:items-center md:justify-between">
       <div className="max-w-2xl">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest">Note · 50+ projects, most under NDA</p>
-        <p className="mt-2">
-          These are selected projects only. Work marked <strong>NDA</strong> shares public-level details, with full credit to the
-          company that owns it. Most of my 50+ projects — especially banking, fintech and enterprise products — can't be published.
-          I'm happy to walk you through relevant work on a call.
+        <p className="eyebrow">Note · 50+ projects, most under NDA</p>
+        <p className="mt-3 text-ash">
+          These are selected projects only. Work marked NDA shares public-level details, with full credit to the company that owns
+          it. Most of my 50+ projects — especially banking, fintech and enterprise products — can't be published. I'm happy to walk
+          you through relevant work on a call.
         </p>
       </div>
-      <Button variant="outline" href={whatsappLink(WALKTHROUGH)} className="shrink-0">
-        Request a private walkthrough
+      <Button variant="outline" href={whatsappLink(WALKTHROUGH)} className="shrink-0" arrow>
+        Private walkthrough
       </Button>
     </aside>
   );

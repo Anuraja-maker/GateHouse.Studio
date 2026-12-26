@@ -1,5 +1,5 @@
-// Monochrome placeholder artworks used until real project images are added.
-// Pure SVG, black and white only. viewBox is 16:10.
+// Placeholder artworks (Style v3), used until real project images are added.
+// Pure SVG: faint bone line work on coal, with one orange accent. viewBox is 16:10.
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 
@@ -83,7 +83,7 @@ function Cards({ fg }) {
   );
 }
 
-function Arch({ fg }) {
+function Arch({ fg, accent }) {
   return (
     <g fill="none" stroke={fg} strokeWidth="3">
       {range(7).map((i) => {
@@ -91,6 +91,7 @@ function Arch({ fg }) {
         return <path key={i} d={`M${800 - w} 900V${520 - i * 6}A${w} ${w} 0 0 1 ${800 + w} ${520 - i * 6}V900`} />;
       })}
       <path d="M300 900H1300" strokeWidth="5" />
+      <rect x="560" y="150" width="480" height="26" rx="13" fill={accent} stroke="none" />
     </g>
   );
 }
@@ -99,12 +100,13 @@ const ARTS = { facets: Facets, grid: Grid, oval: Oval, horizon: Horizon, network
 
 export default function Art({ variant = "arch", inverted = false, className = "" }) {
   const Piece = ARTS[variant] || Arch;
-  const bg = inverted ? "#000" : "#fff";
-  const fg = inverted ? "#fff" : "#000";
+  const bg = inverted ? "#F5F3EF" : "#141414";
+  const fg = inverted ? "rgba(11,11,11,.35)" : "rgba(245,243,239,.28)";
+  const accent = "#FF4F1F";
   return (
     <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
       <rect width="1600" height="1000" fill={bg} />
-      <Piece fg={fg} />
+      <Piece fg={fg} accent={accent} />
     </svg>
   );
 }

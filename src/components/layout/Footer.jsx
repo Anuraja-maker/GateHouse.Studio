@@ -5,44 +5,49 @@ import { CONTACT, STUDIO } from "../../utils/constants.js";
 import { emailLink, phoneLink, whatsappLink } from "../../services/contactService.js";
 
 export default function Footer() {
-  const link = "underline-offset-4 hover:underline";
+  const link = "link-line text-bone/80 hover:text-bone";
   return (
-    <footer className="invert-block border-t-4 border-black bg-black text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Logo inverted />
-          <p className="mt-4 max-w-sm">
-            The gate between a hard problem and a clear, on-brand product. UI/UX, web and brand — designed, built and guarded.
-          </p>
-          <p className="mt-4 font-mono text-xs uppercase tracking-widest">
-            {STUDIO.location} · {STUDIO.timezone}
+    <footer className="overflow-hidden border-t border-line bg-black">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-6">
+          <Logo />
+          <p className="mt-6 max-w-sm text-ash">
+            The gate between a hard problem and a clear, on-brand product. Brand, web and UI/UX — designed, built and guarded.
           </p>
         </div>
-
-        <nav aria-label="Footer">
-          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest">Pages</p>
-          <ul className="space-y-2">
+        <nav aria-label="Footer" className="md:col-span-3">
+          <p className="label mb-5">Pages</p>
+          <ul className="space-y-3">
             <li><Link to="/" className={link}>Home</Link></li>
             <li><Link to="/work" className={link}>Work</Link></li>
             <li><SectionLink section="services" className={link}>Services & pricing</SectionLink></li>
             <li><SectionLink section="contact" className={link}>Custom quote</SectionLink></li>
           </ul>
         </nav>
-
-        <div>
-          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest">Contact</p>
-          <ul className="space-y-2">
+        <div className="md:col-span-3">
+          <p className="label mb-5">Contact</p>
+          <ul className="space-y-3">
             <li><a href={emailLink()} className={`${link} break-all`}>{CONTACT.email}</a></li>
-            <li><a href={phoneLink()} className={link}>{CONTACT.phoneDisplay}</a> <span className="font-mono text-xs">(call / WhatsApp)</span></li>
-            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp →</a></li>
-            <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn →</a></li>
+            <li><a href={phoneLink()} className={link}>{CONTACT.phoneDisplay}</a></li>
+            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp ↗</a></li>
+            <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn ↗</a></li>
           </ul>
         </div>
       </div>
-      <div className="border-t-2 border-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 font-mono text-xs uppercase tracking-widest sm:flex-row sm:justify-between">
+
+      {/* Oversized wordmark — the gate closes the page. SVG so it always fits the width exactly. */}
+      <div className="wrap" aria-hidden="true">
+        <svg viewBox="0 0 1000 120" className="block w-full select-none" role="presentation">
+          <text x="0" y="112" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#141414" fontFamily="Cinzel, serif" fontWeight="700" fontSize="150">
+            GATEHOUSE
+          </text>
+        </svg>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="wrap flex flex-col gap-2 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ash sm:flex-row sm:justify-between">
           <span>© {STUDIO.founded} Gatehouse · {STUDIO.domain}</span>
-          <span>Est. {STUDIO.foundedRoman} · Designed & built in-house</span>
+          <span>{STUDIO.location} · {STUDIO.timezone}</span>
         </div>
       </div>
     </footer>
