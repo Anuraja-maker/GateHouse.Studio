@@ -11,8 +11,8 @@ import { useEffect, useRef } from "react";
 const SEASON_START = { month: 12, day: 1 };
 const SEASON_END = { month: 1, day: 7 };
 const COL = 4; // px per pile column
-const MAX_PILE = 16; // px, tallest a pile can get
-const BRUSH = 34; // px, radius of the mouse sweep
+const MAX_PILE = 84; // px, tallest a drift can get (scaled down on narrow surfaces)
+const BRUSH = 40; // px, radius of the mouse sweep
 
 function inSeason(d = new Date()) {
   const m = d.getMonth() + 1;
@@ -56,10 +56,33 @@ export default function Snow() {
       surfaces = els.map((el) => {
         const old = surfaces.find((s) => s.el === el);
         const rect = el.getBoundingClientRect();
-        const cols = Math.max(1, Math.ceil(rect.width / COL));
-        let heights = old?.heights;
-        if (!heights || heights.length !== cols) heights = new Float32Array(cols);
-        return { el, rect, heights, shakeable: el.dataset.snow === "shake" };
+        const cols = Math.max(1, Math.ceil(rect.width / COL)) + 1;
+        if (old && old.heights.length === cols) return { ...old, rect };
+        const max = Math.max(12, Math.min(MAX_PILE, rect.width * 0.058));
+        // rolling-hill profile: a few slow waves with random phases (0.35 – 1)
+        const waves = [0, 1, 2].map((k) => ({ f: (k + 1.3) * (0.6 + Math.random() * 0.8), p: Math.random() * 6.28, a: 1 / (k + 1) }));
+        const raw = new Float32Array(cols);
+        for (let i = 0; i < cols; i++) {
+          const t = i / cols;
+          let v = 0;
+          for (const wv of waves) v += Math.sin(t * Math.PI * 2 * wv.f + wv.p) * wv.a;
+          raw[i] = v;
+        }
+        let lo = Infinity;
+        let hi = -Infinity;
+        raw.forEach((v) => {
+          lo = Math.min(lo, v);
+          hi = Math.max(hi, v);
+        });
+        const profile = new Float32Array(cols);
+        for (let i = 0; i < cols; i++) {
+          const norm = (raw[i] - lo) / (hi - lo || 1); // 0 = deepest dip, 1 = highest hill
+          const edge = Math.min(1, Math.min(i, cols - 1 - i) / 12); // round off near the ends
+          profile[i] = (0.42 + 0.58 * norm) * (0.6 + 0.4 * edge);
+        }
+        const heights = new Float32Array(cols);
+        for (let i = 0; i < cols; i++) heights[i] = max * 0.7 * profile[i];
+        return { el, rect, heights, profile, max, shakeable: el.dataset.snow === "shake" };
       });
     };
     const updateRects = () => surfaces.forEach((s) => (s.rect = s.el.getBoundingClientRect()));
@@ -78,34 +101,47 @@ export default function Snow() {
       collect();
     };
 
-    // Add snow to a pile with a soft spread to neighbouring columns.
+    // Add snow to a drift: a wide, soft spread shaped by the drift's hill profile.
     const deposit = (s, col, amount) => {
-      for (let k = -2; k <= 2; k++) {
+      const R = 14;
+      for (let k = -R; k <= R; k++) {
         const i = col + k;
         if (i < 0 || i >= s.heights.length) continue;
-        const fall = amount * (1 - Math.abs(k) * 0.3);
-        s.heights[i] = Math.min(MAX_PILE, s.heights[i] + fall);
+        const wgt = Math.exp(-(k * k) / (2 * (R / 2.2) ** 2));
+        const cap = s.max * s.profile[i];
+        s.heights[i] = Math.min(cap, s.heights[i] + amount * wgt * 0.5 * s.profile[i]);
       }
     };
 
-    // Let piles settle a little so they look like rounded drifts, not spikes.
+    // Angle of repose: snow slides off anything too steep, which keeps drifts rounded.
     const smooth = (s) => {
       const hgt = s.heights;
-      for (let i = 1; i < hgt.length - 1; i++) {
-        const avg = (hgt[i - 1] + hgt[i + 1]) / 2;
-        if (hgt[i] > avg + 1.5) {
-          const move = (hgt[i] - avg) * 0.25;
-          hgt[i] -= move;
-          hgt[i - 1] += move / 2;
-          hgt[i + 1] += move / 2;
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 1; i < hgt.length - 1; i++) {
+          for (const j of [i - 1, i + 1]) {
+            const diff = hgt[i] - hgt[j];
+            if (diff > 2.2) {
+              const move = (diff - 2.2) * 0.5;
+              hgt[i] -= move;
+              hgt[j] += move;
+            }
+          }
         }
       }
-      // snow tapers off at the very edges
-      if (hgt.length > 2) {
-        hgt[0] *= 0.5;
-        hgt[hgt.length - 1] *= 0.5;
-      }
     };
+
+    // Fine grain so the snow looks like snow, not a flat white shape.
+    const grain = document.createElement("canvas");
+    grain.width = grain.height = 160;
+    const g2 = grain.getContext("2d");
+    g2.fillStyle = "#EEEDEA";
+    g2.fillRect(0, 0, 160, 160);
+    for (let i = 0; i < 4200; i++) {
+      const v = Math.random();
+      g2.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.35 + v * 0.4})` : `rgba(150,148,142,${0.08 + v * 0.18})`;
+      g2.fillRect(Math.random() * 160, Math.random() * 160, 1, 1);
+    }
+    const grainPattern = ctx.createPattern(grain, "repeat");
 
     // Mouse sweep: remove snow near the cursor and grow the snowball.
     const sweep = () => {
@@ -127,9 +163,9 @@ export default function Snow() {
           }
         }
       }
-      if (gathered > 0.5) {
+      if (gathered > 0.8) {
         if (!ball || !ball.held) ball = { x: mouse.x, y: mouse.y, r: 5, vx: 0, vy: 0, held: true, life: 1 };
-        ball.r = Math.min(30, Math.sqrt(ball.r * ball.r + gathered * 2.2));
+        ball.r = Math.min(38, Math.sqrt(ball.r * ball.r + gathered * 0.9));
       }
     };
 
@@ -198,22 +234,44 @@ export default function Snow() {
 
       sweep();
 
-      // draw piles as soft rounded drifts
-      ctx.globalAlpha = 0.92;
+      // draw drifts: smooth curves, rounded ends that bulge past the edge, grain and soft shading
       for (const s of surfaces) {
         smooth(s);
         const r = s.rect;
-        if (r.bottom < -20 || r.top > h + 20) continue;
+        if (r.bottom < -100 || r.top > h + 100) continue;
         const hgt = s.heights;
+        const n = hgt.length;
+        const X = (i) => r.left + (i / (n - 1)) * r.width;
+        const Y = (i) => r.top - hgt[i];
+        const bulge = Math.min(10, hgt[0] * 0.5 + 3);
+        const bulgeR = Math.min(10, hgt[n - 1] * 0.5 + 3);
+
         ctx.beginPath();
-        ctx.moveTo(r.left, r.top + 0.5);
-        for (let i = 0; i < hgt.length; i++) {
-          const x = Math.min(r.right, r.left + i * COL);
-          ctx.lineTo(x, r.top + 0.5 - hgt[i]);
+        ctx.moveTo(r.left - bulge * 0.4, r.top + 4);
+        ctx.quadraticCurveTo(r.left - bulge, r.top - hgt[0] * 0.6, X(0) + 4, Y(0)); // rounded left end
+        for (let i = 1; i < n - 1; i++) {
+          const mx = (X(i) + X(i + 1)) / 2;
+          const my = (Y(i) + Y(i + 1)) / 2;
+          ctx.quadraticCurveTo(X(i), Y(i), mx, my);
         }
-        ctx.lineTo(r.right, r.top + 0.5);
+        ctx.quadraticCurveTo(r.right + bulgeR, r.top - hgt[n - 1] * 0.6, r.right + bulgeR * 0.4, r.top + 4); // rounded right end
+        // soft, slightly wavy underside just inside the element
+        for (let x = r.right; x >= r.left; x -= 24) {
+          ctx.lineTo(x, r.top + 3 + Math.sin(x * 0.045 + r.left) * 1.6);
+        }
         ctx.closePath();
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = grainPattern;
         ctx.fill();
+        // shading: a touch of shadow low down and on the far sides of the hills
+        const shade = ctx.createLinearGradient(0, r.top - s.max, 0, r.top + 4);
+        shade.addColorStop(0, "rgba(255,255,255,0.25)");
+        shade.addColorStop(0.7, "rgba(255,255,255,0)");
+        shade.addColorStop(1, "rgba(60,58,54,0.18)");
+        ctx.fillStyle = shade;
+        ctx.fill();
+        ctx.fillStyle = BONE;
       }
 
       // knocked-off snow

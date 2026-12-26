@@ -91,7 +91,6 @@ export default function Hero() {
           <SectionLink
             key={`${t.n}-${cycle}`}
             section="services"
-            data-snow="shake"
             className={`${tileAnim} group relative z-20 flex aspect-square flex-col justify-end p-3 no-underline transition-colors duration-500 sm:p-5 ${t.mob} ${t.desk} ${
               t.tone === "orange" ? "bg-orange text-black" : "bg-bone text-black"
             } hover:bg-black hover:text-bone`}
