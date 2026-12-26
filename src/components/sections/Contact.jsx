@@ -1,6 +1,7 @@
 import QuoteForm from "./QuoteForm.jsx";
 import { CONTACT } from "../../utils/constants.js";
 import { emailLink, phoneLink, whatsappLink, FREE_CALL_MESSAGE } from "../../services/contactService.js";
+import ArrowUpRight from "../common/ArrowUpRight.jsx";
 
 const OPTIONS = [
   { label: "Free 20-min call", value: "Book on WhatsApp", href: () => whatsappLink(FREE_CALL_MESSAGE), external: true },
@@ -35,7 +36,7 @@ export default function Contact() {
                   >
                     <span className="label">{o.label}</span>
                     <span className="break-all text-lg text-bone transition-colors group-hover:text-orange">
-                      {o.value} <span aria-hidden="true">↗</span>
+                      {o.value} <ArrowUpRight />
                     </span>
                   </a>
                 </li>

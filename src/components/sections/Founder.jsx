@@ -1,5 +1,6 @@
 import { STUDIO, CONTACT } from "../../utils/constants.js";
 import portrait from "../../assets/images/hiran-portrait.webp";
+import ArrowUpRight from "../common/ArrowUpRight.jsx";
 
 // To change the portrait, replace src/assets/images/hiran-portrait.webp.
 const PORTRAIT = { src: portrait, alt: "Portrait of Hiran Anuraja, founder of Gatehouse" };
@@ -55,7 +56,7 @@ export default function Founder() {
             ))}
           </dl>
           <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="reveal link-line mt-8 inline-block font-mono text-xs uppercase tracking-[0.2em]">
-            LinkedIn profile ↗
+            LinkedIn profile <ArrowUpRight />
           </a>
         </div>
       </div>

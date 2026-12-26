@@ -3,6 +3,7 @@ import Logo from "../common/Logo.jsx";
 import SectionLink from "../common/SectionLink.jsx";
 import { CONTACT, STUDIO } from "../../utils/constants.js";
 import { emailLink, phoneLink, whatsappLink } from "../../services/contactService.js";
+import ArrowUpRight from "../common/ArrowUpRight.jsx";
 
 export default function Footer() {
   const link = "link-line text-bone/80 hover:text-bone";
@@ -29,8 +30,8 @@ export default function Footer() {
           <ul className="space-y-3">
             <li><a href={emailLink()} className={`${link} break-all`}>{CONTACT.email}</a></li>
             <li><a href={phoneLink()} className={link}>{CONTACT.phoneDisplay}</a></li>
-            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp ↗</a></li>
-            <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn ↗</a></li>
+            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp <ArrowUpRight /></a></li>
+            <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn <ArrowUpRight /></a></li>
           </ul>
         </div>
       </div>

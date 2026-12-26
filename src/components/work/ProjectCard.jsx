@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ImageSlot from "../common/ImageSlot.jsx";
+import ArrowUpRight from "../common/ArrowUpRight.jsx";
 
 export default function ProjectCard({ project, ratio = "aspect-[4/3]", index = 0 }) {
   return (
@@ -22,7 +23,7 @@ export default function ProjectCard({ project, ratio = "aspect-[4/3]", index = 0
           aria-hidden="true"
           className="absolute bottom-3 right-3 grid h-11 w-11 translate-y-2 place-items-center rounded-full bg-orange text-black opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
         >
-          ↗
+          <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>
       <div className="flex flex-1 flex-col pt-5">
