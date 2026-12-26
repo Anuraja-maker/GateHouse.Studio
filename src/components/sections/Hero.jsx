@@ -45,7 +45,10 @@ export default function Hero() {
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.35 });
     if (gridRef.current) io.observe(gridRef.current);
     const timer = setInterval(() => {
-      if (visible && !document.hidden) setCycle((c) => c + 1);
+      if (visible && !document.hidden) {
+        window.dispatchEvent(new Event("snow-shake")); // knock the snow off the tiles as the gate closes
+        setCycle((c) => c + 1);
+      }
     }, REPLAY_EVERY);
     return () => {
       clearInterval(timer);
@@ -80,6 +83,7 @@ export default function Hero() {
       {/* The gate grid */}
       <div
         ref={gridRef}
+        data-snow=""
         className="relative grid grid-flow-dense grid-cols-4 border-y border-line bg-cover bg-center md:grid-cols-8"
         style={{ backgroundImage: `url(${heroImage})`, backgroundPosition: "center 45%" }}
       >
@@ -87,6 +91,7 @@ export default function Hero() {
           <SectionLink
             key={`${t.n}-${cycle}`}
             section="services"
+            data-snow="shake"
             className={`${tileAnim} group relative z-20 flex aspect-square flex-col justify-end p-3 no-underline transition-colors duration-500 sm:p-5 ${t.mob} ${t.desk} ${
               t.tone === "orange" ? "bg-orange text-black" : "bg-bone text-black"
             } hover:bg-black hover:text-bone`}
