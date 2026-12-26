@@ -13,7 +13,7 @@ const FACTS = [
 
 export default function Founder() {
   return (
-    <section aria-labelledby="founder-title" className="py-24 md:py-32">
+    <section aria-labelledby="founder-title" className="py-20 md:py-28">
       <div className="wrap grid items-center gap-12 md:grid-cols-12 md:gap-16">
         <figure className="reveal group relative md:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden bg-coal">

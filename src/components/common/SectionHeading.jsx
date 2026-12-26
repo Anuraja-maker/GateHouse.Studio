@@ -2,8 +2,8 @@
 // `light` → for bone sections.
 export default function SectionHeading({ numeral, eyebrow, title, intro, id, light = false, children }) {
   return (
-    <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-3xl">
+    <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-4xl 2xl:max-w-5xl">
         <p className="reveal eyebrow mb-5">
           {numeral && <span className={light ? "text-stone" : "text-ash"}>{numeral} — </span>}
           {eyebrow}

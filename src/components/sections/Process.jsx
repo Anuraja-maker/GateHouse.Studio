@@ -6,7 +6,7 @@ import { PROCESS } from "../../data/process.js";
 // arch black and reveals the AI note; on touch screens the note is always visible.
 export default function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-bone py-24 text-black md:py-32">
+    <section id="process" aria-labelledby="process-title" className="bg-bone py-20 text-black md:py-28">
       <div className="wrap">
         <SectionHeading
           id="process-title"

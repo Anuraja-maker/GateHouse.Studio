@@ -17,7 +17,7 @@ const TOPICS = ["UI/UX lectures & guest sessions", "Real project walkthroughs", 
 
 export default function Talks() {
   return (
-    <section id="talks" aria-labelledby="talks-title" className="border-t border-line py-24 md:py-32">
+    <section id="talks" aria-labelledby="talks-title" className="border-t border-line py-20 md:py-28">
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="reveal eyebrow mb-5">

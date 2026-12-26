@@ -23,7 +23,7 @@ function ServiceRow({ service, index }) {
           <span className="block font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-orange md:text-3xl">
             {service.name}
           </span>
-          <span className="mt-2 block max-w-md text-sm leading-relaxed text-ash">{service.summary}</span>
+          <span className="mt-2 block max-w-xl text-sm leading-relaxed text-ash 2xl:text-base">{service.summary}</span>
           <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ash md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-500 md:group-hover:mt-3 md:group-hover:max-h-12 md:group-hover:opacity-100">
             {service.includes.map((i) => (
               <span key={i}>+ {i}</span>
@@ -46,7 +46,7 @@ function ServiceRow({ service, index }) {
 export default function Services() {
   const goTo = useGoTo();
   return (
-    <section id="services" aria-labelledby="services-title" className="py-24 md:py-32">
+    <section id="services" aria-labelledby="services-title" className="py-20 md:py-28">
       <div className="wrap">
         <SectionHeading
           id="services-title"

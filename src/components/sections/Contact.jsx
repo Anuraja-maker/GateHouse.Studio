@@ -10,7 +10,7 @@ const OPTIONS = [
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-24 md:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-20 md:py-28">
       <div className="wrap">
         <p className="reveal eyebrow mb-5">
           <span className="text-ash">07 — </span>Start here

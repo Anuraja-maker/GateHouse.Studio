@@ -38,7 +38,7 @@ export default function Hero() {
         <p className="eyebrow fade-in" style={{ "--delay": "0s" }}>
           Brand · Web · UI/UX — AI-powered creative studio
         </p>
-        <h1 id="hero-title" className="mx-auto mt-6 max-w-5xl font-display text-[clamp(2.9rem,7.6vw,6.4rem)] font-semibold leading-[1] tracking-[-0.04em]">
+        <h1 id="hero-title" className="mx-auto mt-6 max-w-6xl font-display text-[clamp(2.9rem,7vw,8rem)] font-semibold leading-[1] tracking-[-0.04em]">
           <span className="rise" style={{ "--i": 0 }}>
             <span>We build brands</span>
           </span>

@@ -3,7 +3,7 @@ import { FAQ } from "../../data/faq.js";
 // Native <details> accordion: works without JavaScript and is fully readable by search and AI crawlers.
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="border-t border-line py-24 md:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="border-t border-line py-20 md:py-28">
       <div className="wrap grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <p className="reveal eyebrow mb-5">
