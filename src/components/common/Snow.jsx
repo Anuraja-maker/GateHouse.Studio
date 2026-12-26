@@ -109,25 +109,61 @@ export default function Snow() {
         if (i < 0 || i >= s.heights.length) continue;
         const wgt = Math.exp(-(k * k) / (2 * (R / 2.2) ** 2));
         const cap = s.max * s.profile[i];
-        s.heights[i] = Math.min(cap, s.heights[i] + amount * wgt * 0.5 * s.profile[i]);
+        const room = Math.max(0, 1 - s.heights[i] / cap); // slows down near the top, so peaks round off instead of flattening
+        s.heights[i] += amount * wgt * 0.5 * s.profile[i] * room;
       }
     };
 
-    // Angle of repose: snow slides off anything too steep, which keeps drifts rounded.
+    // Gentle settling: snow spreads a little to its neighbours each frame, so slopes stay curved.
     const smooth = (s) => {
       const hgt = s.heights;
-      for (let pass = 0; pass < 2; pass++) {
-        for (let i = 1; i < hgt.length - 1; i++) {
-          for (const j of [i - 1, i + 1]) {
-            const diff = hgt[i] - hgt[j];
-            if (diff > 2.2) {
-              const move = (diff - 2.2) * 0.5;
-              hgt[i] -= move;
-              hgt[j] += move;
-            }
-          }
+      const n = hgt.length;
+      const next = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const l = hgt[i > 0 ? i - 1 : i];
+        const r = hgt[i < n - 1 ? i + 1 : i];
+        next[i] = hgt[i] + 0.12 * (l + r - 2 * hgt[i]);
+      }
+      hgt.set(next);
+    };
+
+    // Display shape: a wide blur of the heights (no straight ramps or flat tops),
+    // with round, puffy ends like a drift sitting on a box.
+    const shapeFor = (s, width) => {
+      const hgt = s.heights;
+      const n = hgt.length;
+      const R = 10;
+      const sigma = R / 2;
+      if (!s.kernel) {
+        s.kernel = [];
+        let sum = 0;
+        for (let k = -R; k <= R; k++) {
+          const v = Math.exp(-(k * k) / (2 * sigma * sigma));
+          s.kernel.push(v);
+          sum += v;
+        }
+        s.kernel = s.kernel.map((v) => v / sum);
+      }
+      const out = s.display && s.display.length === n ? s.display : (s.display = new Float32Array(n));
+      for (let i = 0; i < n; i++) {
+        let v = 0;
+        for (let k = -R; k <= R; k++) {
+          const j = Math.min(n - 1, Math.max(0, i + k));
+          v += hgt[j] * s.kernel[k + R];
+        }
+        out[i] = v;
+      }
+      // round ends: a quarter-ellipse over the last stretch at each side
+      const step = width / (n - 1);
+      for (let i = 0; i < n; i++) {
+        const dEdge = Math.min(i, n - 1 - i) * step;
+        const E = Math.max(12, Math.min(48, out[i] * 1.1));
+        if (dEdge < E) {
+          const t = 1 - dEdge / E;
+          out[i] *= Math.sqrt(Math.max(0, 1 - t * t));
         }
       }
+      return out;
     };
 
     // Fine grain so the snow looks like snow, not a flat white shape.
@@ -234,30 +270,30 @@ export default function Snow() {
 
       sweep();
 
-      // draw drifts: smooth curves, rounded ends that bulge past the edge, grain and soft shading
+      // draw drifts: one smooth curve, round puffy ends that overhang the edge a little, grain and soft shading
       for (const s of surfaces) {
         smooth(s);
         const r = s.rect;
         if (r.bottom < -100 || r.top > h + 100) continue;
-        const hgt = s.heights;
-        const n = hgt.length;
-        const X = (i) => r.left + (i / (n - 1)) * r.width;
-        const Y = (i) => r.top - hgt[i];
-        const bulge = Math.min(10, hgt[0] * 0.5 + 3);
-        const bulgeR = Math.min(10, hgt[n - 1] * 0.5 + 3);
+        const d = shapeFor(s, r.width);
+        const n = d.length;
+        const over = Math.min(8, s.max * 0.12); // overhang past each edge
+        const X = (i) => r.left - over + (i / (n - 1)) * (r.width + over * 2);
+        const Y = (i) => r.top + 2 - d[i];
 
         ctx.beginPath();
-        ctx.moveTo(r.left - bulge * 0.4, r.top + 4);
-        ctx.quadraticCurveTo(r.left - bulge, r.top - hgt[0] * 0.6, X(0) + 4, Y(0)); // rounded left end
+        ctx.moveTo(X(0), r.top + 4);
+        ctx.lineTo(X(0), Y(0));
         for (let i = 1; i < n - 1; i++) {
           const mx = (X(i) + X(i + 1)) / 2;
           const my = (Y(i) + Y(i + 1)) / 2;
           ctx.quadraticCurveTo(X(i), Y(i), mx, my);
         }
-        ctx.quadraticCurveTo(r.right + bulgeR, r.top - hgt[n - 1] * 0.6, r.right + bulgeR * 0.4, r.top + 4); // rounded right end
+        ctx.lineTo(X(n - 1), Y(n - 1));
+        ctx.lineTo(X(n - 1), r.top + 4);
         // soft, slightly wavy underside just inside the element
-        for (let x = r.right; x >= r.left; x -= 24) {
-          ctx.lineTo(x, r.top + 3 + Math.sin(x * 0.045 + r.left) * 1.6);
+        for (let x = r.right + over; x >= r.left - over; x -= 20) {
+          ctx.lineTo(x, r.top + 3 + Math.sin(x * 0.04 + r.left) * 1.8);
         }
         ctx.closePath();
 
