@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import SectionLink from "../common/SectionLink.jsx";
 import heroImage from "../../assets/images/hero-photo.webp";
 
@@ -31,7 +32,30 @@ function Crosses({ cols, className }) {
   );
 }
 
+const REPLAY_EVERY = 9000; // ms between gate replays
+
 export default function Hero() {
+  // The gate opens on load, then closes and re-opens every few seconds while the hero is on screen.
+  const gridRef = useRef(null);
+  const [cycle, setCycle] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.35 });
+    if (gridRef.current) io.observe(gridRef.current);
+    const timer = setInterval(() => {
+      if (visible && !document.hidden) setCycle((c) => c + 1);
+    }, REPLAY_EVERY);
+    return () => {
+      clearInterval(timer);
+      io.disconnect();
+    };
+  }, []);
+
+  const cellAnim = cycle === 0 ? "gate-cell" : "gate-cell-replay";
+  const tileAnim = cycle === 0 ? "gate-tile" : "gate-tile-replay";
+
   return (
     <section aria-labelledby="hero-title">
       <div className="wrap pb-20 pt-16 text-center md:pb-24 md:pt-24">
@@ -55,14 +79,15 @@ export default function Hero() {
 
       {/* The gate grid */}
       <div
+        ref={gridRef}
         className="relative grid grid-flow-dense grid-cols-4 border-y border-line bg-cover bg-center md:grid-cols-8"
         style={{ backgroundImage: `url(${heroImage})`, backgroundPosition: "center 45%" }}
       >
         {TILES.map((t, i) => (
           <SectionLink
-            key={t.n}
+            key={`${t.n}-${cycle}`}
             section="services"
-            className={`gate-tile group relative z-20 flex aspect-square flex-col justify-end p-3 no-underline transition-colors duration-500 sm:p-5 ${t.mob} ${t.desk} ${
+            className={`${tileAnim} group relative z-20 flex aspect-square flex-col justify-end p-3 no-underline transition-colors duration-500 sm:p-5 ${t.mob} ${t.desk} ${
               t.tone === "orange" ? "bg-orange text-black" : "bg-bone text-black"
             } hover:bg-black hover:text-bone`}
             style={{ "--t": i }}
@@ -79,9 +104,9 @@ export default function Hero() {
         ))}
         {ORDER.map((d, i) => (
           <div
-            key={i}
+            key={`${i}-${cycle}`}
             aria-hidden="true"
-            className={`gate-cell relative aspect-square border-b border-r border-line ${i >= 9 ? "max-md:hidden" : ""} ${
+            className={`${cellAnim} relative aspect-square border-b border-r border-line ${i >= 9 ? "max-md:hidden" : ""} ${
               BLUR.includes(i) ? "backdrop-blur-xl" : ""
             }`}
             style={{ "--d": d }}
