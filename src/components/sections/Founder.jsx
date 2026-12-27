@@ -32,7 +32,7 @@ export default function Founder() {
         </figure>
         <div className="md:col-span-7">
           <p className="reveal eyebrow mb-5">
-            <span className="text-ash">04 / </span>Who's at the gate
+            <span className="text-ash">05 / </span>Who's at the gate
           </p>
           <h2 id="founder-title" className="reveal h-section" style={{ "--i": 1 }}>
             {STUDIO.founder}

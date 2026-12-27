@@ -21,7 +21,7 @@ export default function Talks() {
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="reveal eyebrow mb-5">
-            <span className="text-ash">05 / </span>Beyond the screen
+            <span className="text-ash">06 / </span>Beyond the screen
           </p>
           <h2 id="talks-title" className="reveal h-section" style={{ "--i": 1 }}>
             Teaching & mentoring.

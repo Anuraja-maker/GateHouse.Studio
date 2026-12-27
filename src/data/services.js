@@ -3,6 +3,34 @@
 // minPrice is a number (USD) used for search-engine structured data; leave null when there is no fixed price.
 
 export const SERVICES = [
+  // ---- The main service: the whole brand ecosystem, in two stages (shown in the Brand section) ----
+  {
+    id: "brand-ecosystem",
+    numeral: "I",
+    primary: true,
+    name: "Full Brand Ecosystem",
+    duration: "6–10 weeks",
+    price: "from $5,000",
+    minPrice: 5000,
+    summary: "Your whole brand built as one: discovery, brand book, logo, website, mobile and web app designs, social media and print.",
+    includes: ["Discovery in person or online", "Brand book & logo", "Website, app designs & social kit"],
+    cta: "Discuss my brand",
+    action: "quote",
+  },
+  {
+    id: "brand-guardian",
+    numeral: "II",
+    primary: true,
+    name: "Brand Guardian Subscription",
+    duration: "Monthly",
+    price: "Custom quote",
+    minPrice: null,
+    summary: "After the brand book: a monthly content plan, social posts and videos designed and edited, and every asset checked so it stays on-brand.",
+    includes: ["Monthly content plan", "Posts, videos & editing", "Brand review, AI content too"],
+    cta: "Get a quote",
+    action: "quote",
+  },
+  // ---- Single services (shown in the Services section) ----
   {
     id: "free-call",
     numeral: "I",
@@ -62,30 +90,6 @@ export const SERVICES = [
     summary: "Custom-designed, hand-coded, fast and SEO-ready. No templates. No WordPress.",
     includes: ["UI design", "Custom code", "SEO & AI-search setup"],
     cta: "Plan my website",
-    action: "quote",
-  },
-  {
-    id: "brand-identity",
-    numeral: "VI",
-    name: "Brand Identity",
-    duration: "4–8 weeks",
-    price: "from $5,000",
-    minPrice: 5000,
-    summary: "A complete, premium identity, built to stay consistent across people, platforms and AI tools.",
-    includes: ["Logo & visual system", "Brand guidelines", "AI-ready brand rules"],
-    cta: "Discuss my brand",
-    action: "quote",
-  },
-  {
-    id: "brand-guardian",
-    numeral: "VII",
-    name: "Brand Guardian Retainer",
-    duration: "Monthly",
-    price: "Custom quote",
-    minPrice: null,
-    summary: "Ongoing design, design-system care and review of every AI-generated asset, so your brand stays on-brand.",
-    includes: ["Monthly design hours", "AI content review", "Team consultation"],
-    cta: "Get a quote",
     action: "quote",
   },
 ];

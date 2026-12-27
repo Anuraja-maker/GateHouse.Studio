@@ -10,10 +10,10 @@ export default function Process() {
       <div className="wrap">
         <SectionHeading
           id="process-title"
-          numeral="03"
-          eyebrow="The Gatehouse method"
-          title="Five gates from problem to protected brand."
-          intro="AI-accelerated. Human-judged. Brand-guarded."
+          numeral="02"
+          eyebrow="How it works"
+          title="From your idea to a guarded brand."
+          intro="Five gates. Nothing is designed until I understand your business."
           light
         />
         <ol className="swipe-row sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">

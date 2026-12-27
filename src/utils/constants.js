@@ -5,7 +5,7 @@ export const SITE_URL = "https://gatehouse.studio";
 export const STUDIO = {
   name: "Gatehouse",
   domain: "gatehouse.studio",
-  tagline: "UI/UX, Web & Brand Studio",
+  tagline: "Brand ecosystem studio",
   founded: 2026,
   foundedRoman: "MMXXVI",
   founder: "Hiran Anuraja",
@@ -24,7 +24,8 @@ export const CONTACT = {
 
 export const NAV_LINKS = [
   { label: "Work", to: "/work" },
-  { label: "Services", section: "services" },
+  { label: "Brand", section: "brand" },
+  { label: "Services", section: "single-services" },
   { label: "Process", section: "process" },
   { label: "FAQ", section: "faq" },
   { label: "Contact", section: "contact" },

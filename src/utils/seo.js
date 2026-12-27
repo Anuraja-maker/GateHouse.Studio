@@ -21,7 +21,7 @@ const organization = {
   logo: `${SITE_URL}/favicon.svg`,
   image: OG_IMAGE,
   description:
-    "Independent UI/UX, web and brand studio. Product strategy, UX audits, custom-coded websites, brand identity and Brand Guardian retainers for founders and businesses worldwide.",
+    "Brand ecosystem studio. Gatehouse learns your business, then builds and guards its whole face: logo, brand book, website, mobile and web app designs, social media content and monthly brand care, for businesses worldwide.",
   email: CONTACT.email,
   telephone: CONTACT.phoneIntl,
   foundingDate: String(STUDIO.founded),
@@ -70,9 +70,9 @@ export function getSeo(pathname) {
 
   if (path === "/") {
     return {
-      title: "Gatehouse Studio | UI/UX Design, Websites & Brand Consulting",
+      title: "Gatehouse Studio | Your Whole Brand, Built and Guarded",
       description:
-        "Gatehouse is an independent UI/UX, web and brand studio by Hiran Anuraja. Product strategy, UX audits, custom websites from $1,000 and brand identity for founders worldwide. Book a free 20-minute call.",
+        "Gatehouse by Hiran Anuraja builds your whole brand as one: logo, brand book, website, mobile and web app designs and social media, then guards it with a monthly content subscription. Book a free 20-minute call.",
       path: "/",
       jsonLd: {
         "@context": "https://schema.org",

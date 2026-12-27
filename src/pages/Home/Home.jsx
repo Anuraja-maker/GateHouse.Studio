@@ -1,4 +1,5 @@
 import Hero from "../../components/sections/Hero.jsx";
+import BrandEcosystem from "../../components/sections/BrandEcosystem.jsx";
 import Services from "../../components/sections/Services.jsx";
 import SelectedWork from "../../components/sections/SelectedWork.jsx";
 import Process from "../../components/sections/Process.jsx";
@@ -11,9 +12,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Services />
-      <SelectedWork />
+      <BrandEcosystem />
       <Process />
+      <SelectedWork />
+      <Services />
       <Founder />
       <Talks />
       <Faq />

@@ -21,7 +21,8 @@ export default function Footer() {
           <ul className="space-y-3">
             <li><Link to="/" className={link}>Home</Link></li>
             <li><Link to="/work" className={link}>Work</Link></li>
-            <li><SectionLink section="services" className={link}>Services & pricing</SectionLink></li>
+            <li><SectionLink section="brand" className={link}>Brand ecosystem</SectionLink></li>
+            <li><SectionLink section="single-services" className={link}>Single services</SectionLink></li>
             <li><SectionLink section="contact" className={link}>Custom quote</SectionLink></li>
           </ul>
         </nav>

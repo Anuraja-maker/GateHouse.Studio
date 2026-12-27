@@ -6,8 +6,8 @@ import heroImage from "../../assets/images/hero-photo.webp";
 
 // Content tiles placed on the grid. Desktop = 8×3, mobile = 4×3.
 const TILES = [
-  { n: "01", title: ["Brand", "identity"], tone: "bone", desk: "md:col-start-2 md:row-start-1", mob: "col-start-2 row-start-1" },
-  { n: "02", title: ["Custom", "websites"], tone: "orange", desk: "md:col-start-4 md:row-start-3", mob: "col-start-1 row-start-3" },
+  { n: "01", title: ["Brand", "ecosystem"], tone: "bone", desk: "md:col-start-2 md:row-start-1", mob: "col-start-2 row-start-1" },
+  { n: "02", title: ["Web &", "apps"], tone: "orange", desk: "md:col-start-4 md:row-start-3", mob: "col-start-1 row-start-3" },
   { n: "03", title: ["Brand", "Guardian"], tone: "bone", desk: "md:col-start-7 md:row-start-2", mob: "col-start-4 row-start-2" },
 ];
 const BLUR = [3, 9, 18]; // plain cells with frosted glass
@@ -76,7 +76,7 @@ export default function Hero() {
           </span>
         </h1>
         <p className="fade-in mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ash" style={{ "--delay": "0.55s" }}>
-          Brand identities, custom websites and the monthly care that keeps them strong. Designed, built and guarded by Hiran Anuraja.
+          I learn your business, then shape its whole face: logo, brand book, website, apps and social media. Then I guard it every month.
         </p>
       </div>
 
@@ -90,7 +90,7 @@ export default function Hero() {
         {TILES.map((t, i) => (
           <SectionLink
             key={`${t.n}-${cycle}`}
-            section="services"
+            section="brand"
             className={`${tileAnim} group relative z-20 flex aspect-square flex-col justify-end p-3 no-underline transition-colors duration-500 sm:p-5 ${t.mob} ${t.desk} ${
               t.tone === "orange" ? "bg-orange text-black" : "bg-bone text-black"
             } hover:bg-black hover:text-bone`}

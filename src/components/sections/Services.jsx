@@ -46,17 +46,17 @@ function ServiceRow({ service, index }) {
 export default function Services() {
   const goTo = useGoTo();
   return (
-    <section id="services" aria-labelledby="services-title" className="py-20 md:py-28">
+    <section id="single-services" aria-labelledby="services-title" className="py-20 md:py-28">
       <div className="wrap">
         <SectionHeading
           id="services-title"
-          numeral="01"
-          eyebrow="Services & pricing"
-          title="Clear services. Clear prices."
-          intro="Start with a free 20-minute call. Every project gets a fixed written quote before any work begins."
+          numeral="04"
+          eyebrow="Single services"
+          title="Need one piece? Start here."
+          intro="Not ready for the full brand yet? Book one of these. Every project gets a fixed written quote before any work begins."
         />
         <ul className="border-t border-line">
-          {SERVICES.map((s, i) => (
+          {SERVICES.filter((s) => !s.primary).map((s, i) => (
             <ServiceRow key={s.id} service={s} index={i} />
           ))}
         </ul>

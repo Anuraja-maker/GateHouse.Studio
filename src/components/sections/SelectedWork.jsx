@@ -9,7 +9,7 @@ export default function SelectedWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="border-t border-line py-20 md:py-28">
       <div className="wrap">
-        <SectionHeading id="work-title" numeral="02" eyebrow="Selected work" title="Problems solved, start to end.">
+        <SectionHeading id="work-title" numeral="03" eyebrow="Selected work" title="Problems solved, start to end.">
           <Button variant="outline" to="/work" arrow>
             All work
           </Button>

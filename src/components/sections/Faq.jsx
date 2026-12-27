@@ -7,7 +7,7 @@ export default function Faq() {
       <div className="wrap grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <p className="reveal eyebrow mb-5">
-            <span className="text-ash">06 / </span>Questions
+            <span className="text-ash">07 / </span>Questions
           </p>
           <h2 id="faq-title" className="reveal h-section" style={{ "--i": 1 }}>
             Straight answers.

@@ -1,34 +1,34 @@
-// The Gatehouse method — shown on the Home page and reused in every case study.
+// How the main service runs, from first talk to monthly guarding. Shown on the Home page.
 
 export const PROCESS = [
   {
     numeral: "I",
-    title: "Discover",
-    text: "Goals, users, constraints and the real problem behind the brief.",
-    ai: "AI summarises briefs, documents and research so we start from facts fast.",
+    title: "Share",
+    text: "Tell me your company concept, vision and mission. It stays confidential, under NDA.",
+    ai: "AI organises your documents and research, so our first meeting starts from facts.",
   },
   {
     numeral: "II",
-    title: "Break down",
-    text: "Split the problem into clear components and decide what matters most.",
-    ai: "AI stress-tests the breakdown for edge cases I might miss.",
+    title: "Understand",
+    text: "We meet at your office or online until I fully understand your brand. No work starts before that.",
+    ai: "AI maps your market and competitors while I listen to you.",
   },
   {
     numeral: "III",
-    title: "Design",
-    text: "Flows, structure and on-brand interfaces, refined with real feedback.",
-    ai: "AI explores many directions in hours; I choose and craft the right one.",
+    title: "Brand book",
+    text: "Logo, colours, type, voice and rules, written into one brand book your whole team can follow.",
+    ai: "AI-ready brand rules, so the tools your team uses stay on-brand too.",
   },
   {
     numeral: "IV",
-    title: "Build",
-    text: "Hand-coded, fast, accessible and ready for search engines and AI search.",
-    ai: "AI pair-programming speeds up the build; every line is reviewed.",
+    title: "Every face",
+    text: "Website, mobile and web app designs, social posts, videos and print, all built from the brand book.",
+    ai: "AI explores many directions fast; I choose and craft the right one.",
   },
   {
     numeral: "V",
     title: "Guard",
-    text: "Guidelines, design systems and reviews that keep the brand consistent.",
-    ai: "Brand rules written so AI tools produce on-brand work too.",
+    text: "A monthly subscription: content plan, post and video design, editing and review.",
+    ai: "Every AI-made post is checked against your brand before it goes out.",
   },
 ];

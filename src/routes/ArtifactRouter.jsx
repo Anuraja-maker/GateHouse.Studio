@@ -6,7 +6,7 @@
 import { useEffect, useRef } from "react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 
-const SECTIONS = ["services", "process", "faq", "contact"];
+const SECTIONS = ["brand", "single-services", "process", "faq", "contact"];
 
 function pathToHash(path) {
   if (path === "/work") return "work";

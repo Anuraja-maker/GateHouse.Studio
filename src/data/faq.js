@@ -2,12 +2,16 @@
 
 export const FAQ = [
   {
+    q: "Can you rebrand an existing business?",
+    a: "Yes. Share your company concept, vision and mission with me; it stays confidential under NDA. We discuss it at your office or online until I fully understand the brand, then I rebuild how you are presented everywhere. You might have an in-house team or none at all: my job is to bring every face of your business into one alignment.",
+  },
+  {
     q: "What does Gatehouse do?",
-    a: "Gatehouse is an independent UI/UX, web and brand studio founded by Hiran Anuraja. It helps founders and businesses solve product problems, design apps and websites, build custom-coded sites, and keep their brand consistent, including content made with AI tools.",
+    a: "Gatehouse is a brand ecosystem studio founded by Hiran Anuraja. After learning your business in person or online, it builds your whole brand as one: logo, brand book, website, mobile and web app designs, social media posts and videos. Then it guards that brand every month with a content plan, design and editing.",
   },
   {
     q: "How much does a website cost?",
-    a: "Custom website design and build starts from $1,000. Brand identity starts from $5,000, UX & brand audits from $600, and Product Clarity Sprints from $1,500. Every project gets a clear quote after a free 20-minute call.",
+    a: "The Full Brand Ecosystem starts from $5,000, with a monthly Brand Guardian subscription after the brand book. A custom website alone starts from $1,000, UX & brand audits from $600, and Product Clarity Sprints from $1,500. Every project gets a clear quote after a free 20-minute call.",
   },
   {
     q: "Do you work with international clients?",
